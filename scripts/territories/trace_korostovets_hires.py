@@ -52,6 +52,16 @@ eye; between them the path is the least-cost route through dark, unsaturated
 pixels within a narrow corridor of the waypoints (blue river lines and
 saturated pencil marks cost more; lines thinner than about 7 px, such as the
 graticule, are filtered out). Every traced line was checked against the scan.
+
+Legend: aimag and league lines dash-dot-dot, banner lines dash-dot; thin red
+dashed lines are telegraphs. Rivers that are boundaries (the Huanghe) are
+followed along their dark core (river()); the neatline closes leagues that run
+on beyond the map (straight()). Banner layers, in commit order: Barga with its
+banners and the disputed tract; Dariganga and the «Пастбища»; the Shilingol
+banners; the outlines of Ulaanchab, Juu Uda, Josotu, Jirim, the Chahar and
+the Tümed; the Ordos (its lines left open where the map leaves gaps) and
+Alashan with the Ejin Torghut (no line divides them). Khalkha's aimag and
+banner lines are not traced yet.
 Khalkha's outer edge and the Russian border are guided by the old tracing
 (korostovets-1914-outer.json, -north.json) in a 180 px (21 km) corridor, with
 hand-placed waypoints where the old line strays (the disputed tract, the

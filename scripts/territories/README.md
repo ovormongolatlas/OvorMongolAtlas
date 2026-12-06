@@ -7,6 +7,7 @@ themselves are not kept in the repository; each script says which file it expect
 | Script | Writes |
 | --- | --- |
 | `trace_korostovets.py` | `korostovets-1914-*.json` (Korostovets, Map of Mongolia, about 1914) |
+| `trace_korostovets_hires.py` | `korostovets-1914-hires.json` (outer frontier, Russian border, coverage) and `korostovets-1914-banners.json` (Barga and its banners, the disputed Kerulen–Buir Nur tract, Dariganga, the Shilingol banners, the Inner Mongolian league outlines, the Ordos and Alashan), from the high-resolution scan of the same map; Khalkha's aimag and banner lines not yet traced; not used on the map yet |
 | `period_outlines.py` | `period-outlines.json`: Qing outline, borders with Russia and Tuva |
 | `extend_amur.py` | extends `russiaManchuria` in `period-outlines.json` east of Blagoveshchensk (AoifeIves, Map 1) |
 | `trace_nc_1935_1940.py` | Narangoa and Cribb's 1935–1940 map, traced |
