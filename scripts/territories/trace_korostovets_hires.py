@@ -526,7 +526,57 @@ def leagues(H):
                            ('polygon', np.r_[sub(be, be[0], jn[0]), jn, straight([jn[-1], jsn[-1]]), jsn[::-1], sub(SHE, jsn[0], SHE[0])]))
     return out
 
-STEPS = {'barga': barga, 'dariganga': dariganga, 'shilingol': shilingol, 'leagues': leagues}
+# Step 5. Alashan and the Ejin Torghut are one tract on this map: no line is
+# printed between «Ала-шань» and «Торгуты», so they are not split here.
+AT_WEST = [(10780, 13640), (10760, 13700), (10730, 13860), (10720, 14020), (10710, 14180), (10700, 14280), (10720, 14380),
+           (10780, 14480), (10880, 14560), (11000, 14600), (11140, 14634), (11480, 14736), (11820, 14838), (12160, 15008),
+           (12432, 15144), (12602, 15280), (12738, 15484), (12772, 15570), (12908, 15484), (13180, 15484), (13300, 15526),
+           (13540, 15502), (13652, 15566), (13780, 15622), (13940, 15670), (14052, 15694), (14100, 15734), (14260, 15830),
+           (14420, 15926), (14516, 15990), (14564, 16030)]
+AT_EAST = [(17600, 15030), (17600, 15110), (17704, 15206), (17720, 15270), (17688, 15398), (17640, 15478), (17592, 15590),
+           (17544, 15686), (17528, 15798), (17560, 15894), (17528, 15942), (17496, 16006), (17504, 16060)]
+ORDOS_W = [(18025, 14925), (18048, 15024), (18112, 15080), (18120, 15240), (18080, 15368), (18048, 15432), (18032, 15528),
+           (18000, 15624), (17952, 15720), (17980, 15784)]
+ORDOS_S = [(17980, 15784), (18080, 15752), (18240, 15744), (18352, 15784), (18448, 15880), (18560, 15960), (18690, 16050)]
+ORDOS_E = [(19570, 16060), (19630, 15720), (19750, 15480), (19900, 15240), (20020, 15060), (20080, 14850), (20200, 14640),
+           (20350, 14460), (20440, 14280), (20515, 14205)]
+HUANGHE_E = [(20515, 14205), (20560, 14150), (20610, 14070), (20620, 13950), (20625, 13850), (20625, 13750)]
+
+def ordos_alashan(H):
+    out = {}; O = H['outer']
+    al, ae, aw = trace(UL_ALASHAN, 35), trace(AT_EAST, 35), trace(AT_WEST, 35)
+    out['alashan-torguty'] = feature('Ала-шань | Торгуты', 'region', 'Alashan and, in its north-west round the Эцзинъ-голъ and '
+                                     'Оз. Гашунъ-норъ / Соха-норъ, the Ejin Torghut (Ст. Торгоутскаго бэйле). No line is printed '
+                                     'between them, so they are one polygon here. Khalkha on the north; Ulaanchab (yellow-banded '
+                                     'dash-dot) on the east; the edge of China (Ningxia, Gansu, the Great Wall) on the south-east, '
+                                     'south and west; the bottom neatline closes it between about 102° and 106° E, where Alashan runs '
+                                     'on beyond the map.',
+                                     ('polygon', np.r_[sub(O, aw[0], al[0], True), al, ae, straight([ae[-1], aw[-1]]), aw[::-1]]))
+    hn, ow, os_, oe, he = river(HUANGHE_N, 40), river(ORDOS_W, 40), trace(ORDOS_S, 35), trace(ORDOS_E, 35), river(HUANGHE_E, 40)
+    ht = river(HUANGHE_T)
+    out['ordos'] = feature('Ордосъ (Iехе-цзускій сеймъ)', 'league', 'Ordos (Ikh Juu league): the Huanghe on the west, north and '
+                           'north-east, and the edge of China (the Great Wall) on the south and east; the bottom neatline closes it '
+                           'between about 107° and 108° E, where it runs on beyond the map.',
+                           ('polygon', np.r_[ow[::-1], hn, ht[::-1], he[::-1], oe[::-1], straight([oe[0], os_[-1]]), os_[::-1]]))
+    L = [
+        ('ordos-line-north', [(17985, 14580), (18200, 14530), (18400, 14490), (18620, 14455), (18850, 14430), (19050, 14425),
+                              (19240, 14430), (19420, 14430), (19600, 14430), (19900, 14415), (20200, 14430), (20350, 14450)],
+         'West to east across the Ordos, from the Huanghe to the edge of China, south of Ставка кн. Хан-гинна, Став. кн. Вана and '
+         'Эджен-хоро; the banners on either side are not named along it.'),
+        ('ordos-line-ne', [(20020, 13920), (20030, 14100), (20040, 14250), (20050, 14400)],
+         'Short north-south run west of Став. кн. Вана, from the Huanghe towards the west-east line.'),
+        ('ordos-line-ushin', [(19240, 14435), (19350, 14540), (19450, 14640), (19600, 14760), (19750, 14810), (19900, 14850),
+                              (20080, 14925)], 'From the west-east line south-east past Став. кн. Ушинъ to the edge of China.'),
+        ('ordos-line-otok', [(18940, 14460), (18880, 14620), (18820, 14790), (18850, 15060), (18790, 15300), (18820, 15600),
+                             (18940, 15840), (19150, 15990), (19360, 16050)],
+         'From the west-east line south through the middle of the Ordos, east of Ставка кн. Отокъ, to the bottom of the map.'),
+    ]
+    for key, wp, note in L:
+        out[key] = feature('', 'banner-line', note + ' Ordos banner lines are drawn with gaps; they are kept as open runs and '
+                           'no banner is closed.', lines(wp))
+    return out
+
+STEPS = {'barga': barga, 'dariganga': dariganga, 'shilingol': shilingol, 'leagues': leagues, 'ordos_alashan': ordos_alashan}
 
 def main():
     load(sys.argv[1])
