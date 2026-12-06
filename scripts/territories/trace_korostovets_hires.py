@@ -214,7 +214,7 @@ def trace(waypoints, R=40): return route(*build([(waypoints, R)]))
 
 def sub(line, a, b, ring=False):
     """Part of a traced line between the points nearest a and b (the shorter way round a ring)."""
-    L = np.asarray(line, float); i = int(np.argmin(np.hypot(*(L - a).T))); j = int(np.argmin(np.hypot(*(L - b).T)))
+    L = resample(np.asarray(line, float), 10); i = int(np.argmin(np.hypot(*(L - a).T))); j = int(np.argmin(np.hypot(*(L - b).T)))
     if not ring: return L[i:j + 1] if i <= j else L[j:i + 1][::-1]
     f = L[i:j + 1] if i <= j else np.r_[L[i:], L[:j + 1]]
     r = (L[j:i + 1] if j <= i else np.r_[L[j:], L[:i + 1]])[::-1]
@@ -352,7 +352,32 @@ def barga(H):
         out[key] = feature(label, 'banner-line', note, lines(wp, *r))
     return out
 
-STEPS = {'barga': barga}
+def dariganga(H):
+    out = {}
+    N = trace([(19980, 8420), (20100, 8510), (20200, 8480), (20300, 8500), (20430, 8550), (20600, 8580), (20750, 8570), (20900, 8580),
+               (21050, 8620), (21200, 8645), (21250, 8720), (21300, 8800), (21390, 8870)], 30)
+    S = trace([(20400, 9768), (20350, 9760), (20250, 9720), (20150, 9690), (20080, 9660), (20030, 9600), (19970, 9530),
+               (19900, 9480), (19800, 9450), (19730, 9455)], 30)
+    W = trace([(19730, 9445), (19760, 9360), (19780, 9280), (19790, 9200), (19800, 9100), (19850, 9020), (19900, 9010), (19910, 8970),
+               (19930, 8950), (20000, 8960), (20050, 8980), (20100, 8990), (20100, 8900), (20090, 8850), (20070, 8790), (20000, 8740),
+               (19950, 8680), (19970, 8560), (19980, 8420)], 25)
+    F = sub(H['outer'], N[-1], S[0], True)
+    out['dariganga'] = feature('Дариганга', 'region', 'Dariganga as the map outlines it: dash-dot on the north and west, the '
+                               'Khalkha frontier on the south-east, and on the south the pink-banded line that runs west from the '
+                               'frontier past Ур. Хара-тологой. Coloured as Khalkha.', ('polygon', np.r_[N, F, S, W]))
+    E = trace([(21390, 8870), (21420, 8880), (21480, 8960), (21560, 9060), (21650, 9150), (21720, 9230), (21730, 9300), (21760, 9480),
+               (21820, 9600), (21870, 9690), (21890, 9715)], 25)
+    B = trace([(21890, 9725), (21800, 9790), (21700, 9850), (21600, 9900), (21500, 9960), (21400, 10000), (21340, 10015)], 25)
+    L = trace([(21340, 10015), (21280, 9900), (21200, 9800), (21100, 9680), (21000, 9560), (20900, 9470), (20805, 9398)], 25)
+    F2 = sub(H['outer'], L[-1], E[0], True)
+    out['dariganga-pastbishcha'] = feature('Пастбища', 'pastures', 'The «Пастбища» (pastures) south of Dariganga, across the frontier '
+                                           'in Inner Mongolian colour: Dariganga\'s east edge continues across the frontier as their '
+                                           'north-east side; on the south-west, the line to the Sünid banners; on the south-east, the line '
+                                           'past Став. Бандида-гэгэнъ. Their Shilingol neighbours are traced with Shilingol.',
+                                           ('polygon', np.r_[E, B, L, F2]))
+    return out
+
+STEPS = {'barga': barga, 'dariganga': dariganga}
 
 def main():
     load(sys.argv[1])
@@ -368,7 +393,7 @@ def main():
     for k, v in feats.items():
         typ, g = v['geometry']
         if typ == 'multiline': coords = [to_ll(x) for x in g]
-        else: coords = to_ll(g)
+        else: coords = to_ll(cv2.approxPolyDP(np.float32(g).reshape(-1, 1, 2), 3, typ == 'polygon')[:, 0, :])
         out[k] = dict(v, geometry={'type': typ, 'coordinates': coords})
     json.dump(out, open(os.path.join(HERE, 'korostovets-1914-banners.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     print(len(out), 'features')
