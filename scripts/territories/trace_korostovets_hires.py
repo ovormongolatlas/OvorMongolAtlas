@@ -161,9 +161,11 @@ def load(path):
     if K is None: sys.exit('cannot read ' + path)
 
 THIN = 7
+RIVER = False   # True while tracing a boundary that is a river
 def cost_window(x0, y0, x1, y1):
     w = np.asarray(K[y0:y1, x0:x1]).astype(np.int16)
     b, r = w[..., 0], w[..., 2]; mx = w.max(axis=2); mn = w.min(axis=2)
+    if RIVER: return 0.03 + np.clip((mx - 70) / 80.0, 0, 1) ** 2   # rivers print dark and thick: follow the darkest core
     v = cv2.dilate(mx.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (THIN, THIN))).astype(np.int16)
     sat = (mx - mn) / np.maximum(mx, 1)
     c = 0.03 + (1 - np.clip((150 - v) / 70.0, 0, 1)) ** 2
@@ -212,6 +214,14 @@ def route(G, Rs, chunk=2500, ext=700, snap=40):
     return cv2.approxPolyDP(np.int32(out).reshape(-1, 1, 2), 3, False)[:, 0, :].astype(float)
 
 def trace(waypoints, R=40): return route(*build([(waypoints, R)]))
+
+def river(waypoints, R=30):
+    global RIVER
+    RIVER = True
+    try: return trace(waypoints, R)
+    finally: RIVER = False
+
+def straight(waypoints): return resample(waypoints, 10)   # the neatline: not routed
 
 def sub(line, a, b, ring=False):
     """Part of a traced line between the points nearest a and b (the shorter way round a ring)."""
@@ -444,7 +454,79 @@ def shilingol(H):
                                         lines([(21828, 8480), (21887, 8602), (21978, 8771), (22069, 8888), (22160, 8992), (22225, 9070)]))
     return out
 
-STEPS = {'barga': barga, 'dariganga': dariganga, 'shilingol': shilingol}
+# Step 4. League lines are dash-dot-dot («Гран. округовъ (аймаковъ)» in the
+# legend); several carry a pink colour band (Chahar's and Tümed's edges, the
+# edge of the area coloured as China round Dolonnor, Weichang and Jehol).
+UL_ALASHAN = [(16404, 13060), (16460, 13172), (16524, 13268), (16588, 13396), (16700, 13575), (16850, 13900), (17025, 14175),
+              (17150, 14375), (17275, 14550), (17400, 14725), (17500, 14850), (17575, 14950), (17600, 15030)]
+UL_CHINA = [(17600, 15030), (17800, 14980), (18000, 14912), (18025, 14925)]
+HUANGHE_N = [(18025, 14925), (18005, 14802), (17940, 14672), (17893, 14568), (17901, 14464), (17953, 14386), (18005, 14295),
+             (18044, 14217), (18070, 14126), (18096, 14022), (18200, 13875), (18350, 13800),
+             (18400, 13700), (18525, 13690), (18650, 13675), (18775, 13690), (18950, 13750), (19325, 13675), (19575, 13662),
+             (19700, 13600), (19825, 13550), (20000, 13475), (20150, 13475), (20200, 13500)]
+TUMED_W = [(20200, 13500), (20100, 13350), (20062, 13175), (20100, 13025), (20250, 12900), (20450, 12825), (20600, 12900),
+           (20675, 12800), (20750, 12675), (20800, 12550), (20875, 12400)]
+CHAHAR_W = [(20875, 12400), (20950, 12225), (21025, 12100), (21100, 12000), (21200, 11925), (21400, 11725), (21350, 11625),
+            (21325, 11525), (21400, 11425), (21440, 11405)]
+CHAHAR_TUMED = [(20875, 12400), (20900, 12400), (21100, 12520), (21220, 12640), (21360, 12760), (21500, 12860), (21620, 12960),
+                (21700, 13040), (21720, 13070)]
+TUMED_CHINA = [(21720, 13070), (21600, 13060), (21580, 13120), (21520, 13200), (21420, 13340), (21280, 13320), (21180, 13320),
+               (21080, 13420), (20980, 13480), (20860, 13560), (20825, 13600), (20700, 13700), (20625, 13750)]
+HUANGHE_T = [(20625, 13750), (20550, 13675), (20400, 13575), (20200, 13500)]
+CHAHAR_CHINA = [(21720, 13070), (21820, 13080), (21860, 12980), (22000, 12960), (22140, 12900), (22140, 12760), (22160, 12600),
+                (22260, 12500), (22380, 12430), (22595, 12475), (22725, 12410), (22835, 12315), (22800, 12185), (22815, 12095),
+                (22835, 11940), (22825, 11790), (22835, 11700), (22850, 11525), (22815, 11350), (22760, 11150), (22770, 10930),
+                (22800, 10812)]
+JU_SOUTH = [(22800, 10812), (22960, 10780), (23120, 10732), (23300, 10678), (23520, 10678), (23894, 10689)]
+JU_JOSOTU = [(23894, 10689), (24070, 10634), (24290, 10568), (24510, 10480), (24730, 10436), (24950, 10348), (25170, 10238),
+             (25352, 10052), (25520, 10004), (25650, 9770), (25770, 9650), (25830, 9602), (25890, 9566), (26010, 9578),
+             (26130, 9530), (26190, 9500)]
+JIRIM_S = [(23841, 8095), (24004, 8236), (24180, 8346), (24356, 8434), (24532, 8544), (24708, 8654), (24840, 8720), (24928, 8786),
+           (25018, 8840), (25042, 8856), (25330, 8892), (25642, 8928), (25930, 8976), (26170, 9024)]
+JIRIM_N = [(23430, 6790), (23520, 6720), (23700, 6620), (23850, 6570), (24150, 6540), (24300, 6435), (24450, 6390), (24750, 6330),
+           (25050, 6270), (25350, 6240), (25530, 6150), (25590, 5960), (25650, 5790), (25800, 5730), (26100, 5700), (26225, 5690)]
+JOSOTU_E = [(26192, 9956), (26048, 10100), (25880, 10268), (25760, 10412), (25664, 10532), (25592, 10700), (25496, 10892),
+            (25424, 11084), (25400, 11160), (25384, 11288), (25352, 11400), (25320, 11464)]
+JOSOTU_S = [(25320, 11464), (25192, 11432), (25096, 11448), (24968, 11480), (24904, 11448), (24840, 11448), (24728, 11472),
+            (24680, 11432), (24600, 11384), (24504, 11304), (24440, 11192), (24360, 11064), (24290, 11008), (24180, 10942),
+            (24070, 10854), (23960, 10744), (23894, 10689)]
+
+def leagues(H):
+    out = {}; O = H['outer']
+    SHE = trace(SH_EAST, 35); SHS = trace(SH_SOUTH, 35)
+    al, uc, hn = trace(UL_ALASHAN, 35), trace(UL_CHINA, 35), river(HUANGHE_N, 40)
+    tw, cw, ct = trace(TUMED_W, 35), trace(CHAHAR_W, 35), trace(CHAHAR_TUMED, 35)
+    tc, ht, cc = trace(TUMED_CHINA, 35), river(HUANGHE_T), trace(CHAHAR_CHINA, 35)
+    out['ulaanchab'] = feature('Уланъ-цабскій сеймъ', 'league', 'Ulaanchab league: the Khalkha frontier on the north, the '
+                               'yellow-banded dash-dot line against Alashan on the west, the edge of the Chinese (Ningxia) colour and '
+                               'the Huanghe on the south (the Ordos beyond), the pink-banded lines of Tümed and Chahar on the east, '
+                               'and Shilingol on the north-east.',
+                               ('polygon', np.r_[sub(O, SH_SW, al[0], True), al, uc, hn, tw, cw, sub(SHS, CHAHAR_W[-1], SH_SW)]))
+    out['tumed'] = feature('Т У М Е Т Ы', 'region', 'The Tümed of Kuku-khoto (Гуй-хуа-чэнъ), not a league: the pink-banded '
+                           'dash-dot-dot line on the west and north, the dash-dot line to the Chahar on the north-east, the Great '
+                           'Wall (the edge of China) on the south-east and the Huanghe on the south-west.',
+                           ('polygon', np.r_[tw[::-1], ht[::-1], tc[::-1], ct[::-1]]))
+    out['chahar'] = feature('Ч а х а р ы', 'region', 'The Chahar, not a league: Ulaanchab and Tümed on the west, Shilingol on the '
+                            'north, and on the east and south the pink-banded edge of the area coloured as China (Dolonnor, '
+                            'Kalgan, the Great Wall).', ('polygon', np.r_[cw, sub(SHS, CHAHAR_W[-1], SHS[0]), cc[::-1], ct[::-1]]))
+    js, jj, jsn, jn = trace(JU_SOUTH, 35), trace(JU_JOSOTU, 35), trace(JIRIM_S, 35), trace(JIRIM_N, 40)
+    je, jos = trace(JOSOTU_E, 35), trace(JOSOTU_S, 35)
+    out['juu-uda'] = feature('Чжоудаскій сеймъ', 'league', 'Juu Uda league: Shilingol on the west, the heavy dash-dot-dot line '
+                             'against Jirim on the north, the neatline on the east (the league runs on beyond it), Josotu on the '
+                             'south-east and the pink-banded edge of Weichang (Вай-чанъ, coloured as China) on the south-west. The '
+                             'pink-banded line that runs through it along the Шара-мурэнъ is not a league line.',
+                             ('polygon', np.r_[sub(SHE, jsn[0], SHE[-1]), js, jj, straight([jj[-1], jsn[-1]]), jsn[::-1]]))
+    out['josotu'] = feature('Чжосотускій сеймъ', 'league', 'Josotu league: Juu Uda on the north, the neatline on the east, the '
+                            'pink-banded edge of Fengtian (Цзинь-чжоу) on the south-east, and the edge of China and Weichang on '
+                            'the south and west.', ('polygon', np.r_[jj, straight([jj[-1], je[0]]), je, jos]))
+    be = trace(BARGA_EAST, 60)
+    out['jirim'] = feature('Жеримскій сеймъ', 'league', 'Jirim league (label partly under the owner\'s blue pencil), as far as the neatline (it runs on beyond it): Shilingol on '
+                           'the south-west (from Г. Солоци), Barga\'s south tip and the grey-banded Heilongjiang line on the north, '
+                           'and Juu Uda on the south.',
+                           ('polygon', np.r_[sub(be, be[0], jn[0]), jn, straight([jn[-1], jsn[-1]]), jsn[::-1], sub(SHE, jsn[0], SHE[0])]))
+    return out
+
+STEPS = {'barga': barga, 'dariganga': dariganga, 'shilingol': shilingol, 'leagues': leagues}
 
 def main():
     load(sys.argv[1])
