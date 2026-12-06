@@ -70,6 +70,7 @@ import json, os, sys
 import numpy as np, cv2
 from pyproj import Proj
 from skimage.graph import MCP_Geometric
+from shapely.geometry import Polygon
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = Proj(proj='lcc', lat_1=37, lat_2=47, lat_0=43, lon_0=113, ellps='WGS84')
@@ -352,6 +353,11 @@ def barga(H):
         out[key] = feature(label, 'banner-line', note, lines(wp, *r))
     return out
 
+PAST_E = [(21390, 8870), (21420, 8880), (21510, 8966), (21614, 9070), (21692, 9135), (21744, 9200), (21796, 9330),
+          (21848, 9460), (21900, 9564), (21935, 9660), (21915, 9708)]
+PAST_B = [(21915, 9712), (21800, 9790), (21700, 9850), (21600, 9900), (21500, 9965), (21440, 10007)]
+PAST_L = [(21440, 10007), (21384, 9930), (21300, 9846), (21160, 9706), (21020, 9566), (20910, 9470), (20805, 9398)]
+
 def dariganga(H):
     out = {}
     N = trace([(19980, 8420), (20100, 8510), (20200, 8480), (20300, 8500), (20430, 8550), (20600, 8580), (20750, 8570), (20900, 8580),
@@ -365,10 +371,9 @@ def dariganga(H):
     out['dariganga'] = feature('Дариганга', 'region', 'Dariganga as the map outlines it: dash-dot on the north and west, the '
                                'Khalkha frontier on the south-east, and on the south the pink-banded line that runs west from the '
                                'frontier past Ур. Хара-тологой. Coloured as Khalkha.', ('polygon', np.r_[N, F, S, W]))
-    E = trace([(21390, 8870), (21420, 8880), (21480, 8960), (21560, 9060), (21650, 9150), (21720, 9230), (21730, 9300), (21760, 9480),
-               (21820, 9600), (21870, 9690), (21890, 9715)], 25)
-    B = trace([(21890, 9725), (21800, 9790), (21700, 9850), (21600, 9900), (21500, 9960), (21400, 10000), (21340, 10015)], 25)
-    L = trace([(21340, 10015), (21280, 9900), (21200, 9800), (21100, 9680), (21000, 9560), (20900, 9470), (20805, 9398)], 25)
+    E = trace(PAST_E, 25)
+    B = trace(PAST_B, 25)
+    L = trace(PAST_L, 25)
     F2 = sub(H['outer'], L[-1], E[0], True)
     out['dariganga-pastbishcha'] = feature('Пастбища', 'pastures', 'The «Пастбища» (pastures) south of Dariganga, across the frontier '
                                            'in Inner Mongolian colour: Dariganga\'s east edge continues across the frontier as their '
@@ -377,7 +382,69 @@ def dariganga(H):
                                            ('polygon', np.r_[E, B, L, F2]))
     return out
 
-STEPS = {'barga': barga, 'dariganga': dariganga}
+SH_Q = (23373, 7217)        # Khalkha / Barga / Jirim / Shilingol corner, by Г. Солоци
+SH_SW = (19905, 10880)      # Khalkha / Shilingol / Ulaanchab corner
+SH_EAST = [SH_Q, (23399, 7347), (23451, 7451), (23503, 7542), (23581, 7646), (23659, 7737), (23711, 7828), (23763, 7932),
+           (23802, 8010), (23841, 8095), (23750, 8166), (23646, 8231), (23555, 8296), (23500, 8326), (23360, 8480), (23290, 8560),
+           (23262, 8690), (23168, 8780), (23145, 8860), (23135, 9050), (23125, 9176), (23098, 9284), (23053, 9401), (23026, 9455),
+           (22990, 9554), (22954, 9626), (22918, 9698), (22882, 9860), (22873, 9932), (22856, 10092), (22840, 10300), (22824, 10460),
+           (22808, 10700), (22800, 10812)]
+SH_SOUTH = [(22800, 10812), (22640, 10844), (22480, 10908), (22368, 10996), (22320, 11076), (22272, 11156), (22192, 11236),
+            (22080, 11276), (21920, 11284), (21840, 11348), (21760, 11388), (21600, 11404), (21472, 11412), (21440, 11396),
+            (21280, 11284), (21120, 11188), (20960, 11092), (20891, 11066), (20735, 11014), (20605, 10949), (20410, 10897),
+            (20215, 10884), (20020, 10865), SH_SW]
+
+def shilingol(H):
+    out = {}; O = H['outer']
+    E = trace(SH_EAST, 35); S = trace(SH_SOUTH, 35)
+    out['shilingol'] = feature('Силингольскій сеймъ', 'league', 'Shilingol league as outlined: the Khalkha frontier on the '
+                               'north-west (Dariganga\'s «Пастбища» included), on the east the heavy dash-dot-dot league line '
+                               'against Jirim (from Г. Солоци) and Juu Uda, on the south the dash-dot-dot line against the Ulaanchab '
+                               'and Chahar side and, east of about 113.6° E, the pink-banded Chahar line.',
+                               ('polygon', np.r_[E, S, sub(O, S[-1], E[0], True)]))
+    PE, PB, PL = trace(PAST_E, 25), trace(PAST_B, 25), trace(PAST_L, 25)
+    A = trace([(22592, 8060), (22752, 8316), (22864, 8412), (22992, 8476), (23152, 8524), (23290, 8545)], 35)
+    B = trace([(22104, 8364), (22192, 8572), (22320, 8764), (22480, 8892), (22672, 9020), (22800, 9100), (22928, 9212),
+               (23008, 9308), (23053, 9401)], 35)
+    C = trace([(21640, 8667), (21705, 8784), (21770, 8875), (21835, 8953), (21913, 9044), (21991, 9122), (22069, 9200), (22160, 9239),
+               (22290, 9271), (22420, 9304), (22550, 9369), (22630, 9446), (22684, 9518), (22747, 9608), (22810, 9680), (22864, 9752),
+               (22891, 9788)], 35)
+    SU = trace([(20505, 9690), (20596, 9804), (20692, 9900), (20804, 9996), (20916, 10092), (21028, 10172), (21124, 10228),
+                (21204, 10268), (21300, 10332), (21380, 10412), (21444, 10524), (21468, 10652), (21484, 10812), (21560, 10920),
+                (21696, 11092), (21792, 11172), (21904, 11284)], 35)
+    SA = trace([(21440, 10007), (21524, 10108), (21620, 10188), (21668, 10252), (21716, 10364), (21780, 10460), (21876, 10508),
+                (21956, 10572), (22020, 10636), (22096, 10748), (22208, 10876), (22352, 11004)], 35)
+    AA = trace([(21780, 9815), (21860, 9900), (21940, 10028), (22020, 10124), (22080, 10204), (22208, 10348), (22320, 10492),
+                (22432, 10620), (22528, 10716), (22592, 10790)], 35)
+    AN = trace([(21950, 9655), (22040, 9710), (22120, 9750), (22180, 9770), (22290, 9830), (22400, 9880), (22480, 9932),
+                (22544, 10028), (22640, 10140), (22720, 10220), (22800, 10300)], 30)
+    out['dzun-ujumchin'] = feature('Цзунъ Уцзумучинъ', 'banner', 'East Üjümchin: the Khalkha frontier on the north, the league '
+                                   'line on the east, and the dash-dot line to West Üjümchin on the south-west.',
+                                   ('polygon', np.r_[sub(O, A[0], E[0], True), sub(E, E[0], A[-1]), A[::-1]]))
+    out['barun-ujumchin'] = feature('Барунъ-Уцзумучинъ', 'banner', 'West Üjümchin: between the Khalkha frontier, East Üjümchin, '
+                                    'the league line and the Khuuchid banners on the south-west.',
+                                    ('polygon', np.r_[sub(O, B[0], A[0], True), A, sub(E, A[-1], B[-1]), B[::-1]]))
+    out['abaganar'] = feature('Абаганаръ', 'banner', 'Abaganar (printed once, without Цзунъ/Барунъ): east of the «Пастбища», '
+                              'north-east of the line through Став. Бандида-гэгэнъ, and south-west of the line to the Khuuchid banners. '
+                              'No line divides it into the two Abaganar banners.',
+                              ('polygon', np.r_[sub(O, C[0], PE[0], True), PE, sub(AN, PE[-1], AN[-1]), sub(E, AN[-1], C[-1]), C[::-1]]))
+    out['dzun-abaga'] = feature('Цзунъ Абага', 'banner', 'East Abaga: south of the Бандида-гэгэнъ line, between West Abaga, the '
+                                'league line and the Chahar line.',
+                                ('polygon', np.r_[sub(PB, PB[0], AA[0]), AA, sub(S, AA[-1], S[0]), sub(E, E[-1], AN[-1]), AN[::-1]]))
+    out['barun-abaga'] = feature('Барунъ Абага', 'banner', 'West Abaga: between the «Пастбища», East Abaga, the Chahar line and East Sünid.',
+                                 ('polygon', np.r_[sub(PB, AA[0], PB[-1]), SA, sub(S, SA[-1], AA[-1]), AA[::-1]]))
+    out['dzun-sunid'] = feature('Цзунъ Сунитъ', 'banner', 'East Sünid: between the frontier, the «Пастбища», West Abaga, the '
+                                'league line on the south and West Sünid.',
+                                ('polygon', np.r_[sub(O, SU[0], PL[-1], True), PL[::-1], SA, sub(S, SA[-1], SU[-1]), SU[::-1]]))
+    out['barun-sunid'] = feature('Барунъ-Сунитъ', 'banner', 'West Sünid: the frontier on the north-west, East Sünid, and the '
+                                 'league line on the south.', ('polygon', np.r_[sub(O, S[-1], SU[0], True), SU, sub(S, SU[-1], S[-1])]))
+    out['shilingol-khuuchid'] = feature('Барунъ Хучитъ | Цзунъ Хучитъ', 'banner-line', 'Between the two Khuuchid banners, from '
+                                        'the frontier south-east to the lake on the upper р. Джиримъ; it is not continued beyond '
+                                        'the lake, so the Khuuchid banners (between West Üjümchin and Abaganar) are not closed.',
+                                        lines([(21828, 8480), (21887, 8602), (21978, 8771), (22069, 8888), (22160, 8992), (22225, 9070)]))
+    return out
+
+STEPS = {'barga': barga, 'dariganga': dariganga, 'shilingol': shilingol}
 
 def main():
     load(sys.argv[1])
@@ -393,7 +460,13 @@ def main():
     for k, v in feats.items():
         typ, g = v['geometry']
         if typ == 'multiline': coords = [to_ll(x) for x in g]
-        else: coords = to_ll(cv2.approxPolyDP(np.float32(g).reshape(-1, 1, 2), 3, typ == 'polygon')[:, 0, :])
+        else:
+            g = cv2.approxPolyDP(np.float32(g).reshape(-1, 1, 2), 3, typ == 'polygon')[:, 0, :]
+            if typ == 'polygon':   # pieces meet with small overlaps at the junctions: drop the slivers
+                q = Polygon(g).buffer(0)
+                if q.geom_type == 'MultiPolygon': q = max(q.geoms, key=lambda a: a.area)
+                g = np.array(q.exterior.coords)[:-1]
+            coords = to_ll(g)
         out[k] = dict(v, geometry={'type': typ, 'coordinates': coords})
     json.dump(out, open(os.path.join(HERE, 'korostovets-1914-banners.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
     print(len(out), 'features')
