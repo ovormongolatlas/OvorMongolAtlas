@@ -1,0 +1,377 @@
+"""Re-trace the Korostovets–Kotwicz map of Mongolia from a high-resolution scan,
+and trace the banner layers it adds. Phase 1: for comparison only; nothing here
+is drawn on the Timeline Map.
+
+Source: «Карта Монголіи, составленная по даннымъ бывшаго уполномоченнаго въ
+Монголіи И. Я. Коростовца, при участіи В. Л. Котвича». St Petersburg:
+Картографическое заведеніе А. Ильина, about 1914. 80 versts to the inch.
+This copy: linen-backed, cut into panels (6 columns x 3 rows of map, plus the
+pasted slip). Provenance (from the pasted slip): the library of the late
+Michał Wołłosowicz in Urga (1919), the Scientific Library of the Polish Oriental
+Studies Circle in Harbin (20 Oct 1932, K. Grochowski), Biblioteka St.
+"Gospoda Polska" no. 5092, the Polish gymnasium in Harbin (1950).
+TODO: holding institution and shelfmark (not yet known).
+Scan: 27,377 x 17,219 px JPEG (korostovets-1914-hires.jpg). The scan is not
+kept in the repository; pass its path as the first argument.
+
+The earlier tracing (trace_korostovets.py) used a 2,576 px scan and the colour
+fills only. It is left as it is; its JSON files are not overwritten.
+
+Georeferencing
+--------------
+1. Printed graticule. The meridians (every 4 deg, 88-128 E) and parallels (every
+   4 deg, 38-58 N) were found as straight segments (Hough, on the scan reduced
+   4x) and then tracked along their length at full resolution (about 1,800
+   points kept). They fit an equidistant conic, as on the old scan (meridians
+   straight through an apex, angle linear in longitude; parallels circles about
+   the apex), once each linen panel is given its own offset: the panels have
+   shifted against one another by up to about 260 px (30 km) where the map was
+   cut and mounted. Residual about 4 px (0.5 km) median, 13 px at the 95th
+   percentile. Parameters: GRATICULE, PANEL_OFFSET below.
+2. Towns. The graticule does not agree with the towns. Checked on 31 towns,
+   the graticule model puts them a median 27 km (worst 53 km, Taonan) from
+   their true positions: in the north and east the towns sit about 0.25 deg
+   south of where the printed parallels put them, and in the far west (Kobdo,
+   Hami, Barkol, Ulaangom) about 0.4 deg west of the printed meridians. As on
+   Zaitsev (trace_zaitsev_1923.py), the map is fitted to the towns instead.
+   Affine and quadratic fits from scan pixels to the atlas's LCC (lat_1=37,
+   lat_2=47, lat_0=43, lon_0=113), leave-one-out:
+       affine     median 9 km, worst 44 km (Taonan)   <- used
+       quadratic  median 10 km, worst 48 km (Taonan)
+   (graticule model + affine or quadratic correction: median 12 km.) Larger
+   leave-one-out errors: Taonan 44, Dingyuanying 35, Chifeng 29, Baode 25,
+   Chaoyang 25, Peking 21, Xuanhua 21, Dolonnor 18, Kalgan 15 km. Near Barga:
+   Hailar 6, Manzhouli 10, Qiqihar 6 km. The old fit was about 10-20 km.
+
+Tracing
+-------
+Lines are followed along the printed line, not by fill colour: Khalkha's pink is
+close to the pink of Xinjiang and China proper, and Barga's mauve is the same
+as Heilongjiang's. Each feature is a list of waypoints read off the scan by
+eye; between them the path is the least-cost route through dark, unsaturated
+pixels within a narrow corridor of the waypoints (blue river lines and
+saturated pencil marks cost more; lines thinner than about 7 px, such as the
+graticule, are filtered out). Every traced line was checked against the scan.
+Khalkha's outer edge and the Russian border are guided by the old tracing
+(korostovets-1914-outer.json, -north.json) in a 180 px (21 km) corridor, with
+hand-placed waypoints where the old line strays (the disputed tract, the
+Russia/Khalkha/Barga corner, Khövsgöl).
+
+Not printed map content (masked out, listed in the report): fold strips between
+the panels (no line is traced across one as if it were data; the route crosses
+them straight), and a previous owner's blue-pencil circles (Dolonnor,
+Kuku-khoto, Taonan, ...), red pencil and handwritten notes.
+
+Usage:  python3 trace_korostovets_hires.py korostovets-1914-hires.jpg
+Writes korostovets-1914-hires.json (outer, north, coverage) and
+korostovets-1914-banners.json beside this script, as lon/lat.
+"""
+import json, os, sys
+import numpy as np, cv2
+from pyproj import Proj
+from skimage.graph import MCP_Geometric
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+P = Proj(proj='lcc', lat_1=37, lat_2=47, lat_0=43, lon_0=113, ellps='WGS84')
+
+# ---------------------------------------------------------------- georeference
+# Equidistant conic in scan pixels: angle (deg) = TA*lon + T0 about the apex,
+# radius (px) = RS*lat + R0; then the panel's offset is added.
+GRATICULE = dict(apex_x=5781.773, apex_y=-34562.029, TA=0.690198, T0=-59.661728, RS=-789.016425, R0=81871.79)
+FOLD_X = [8270, 11985, 15735, 19480, 23175]      # vertical fold strips (centres, px)
+FOLD_Y = [5964, 11814]                           # horizontal fold strips
+PANEL_OFFSET = [[0, 0], [1, 131], [9, 89], [-68, 42], [29, 80], [58, 39], [40, 94], [15, 131], [-104, 215],
+                [-32, 218], [-15, 36], [41, 18], [-31, -18], [-3, 168], [-94, 246], [-28, 262], [41, 261], [52, 85]]
+
+def graticule_px(lon, lat):
+    g = GRATICULE; t = np.radians(g['TA'] * lon + g['T0']); r = g['RS'] * lat + g['R0']
+    x, y = g['apex_x'] + r * np.sin(t), g['apex_y'] + r * np.cos(t)
+    o = PANEL_OFFSET[int(np.searchsorted(FOLD_X, x)) + 6 * int(np.searchsorted(FOLD_Y, y))]
+    return x + o[0], y + o[1]
+
+def graticule_ll(x, y):
+    g = GRATICULE; o = PANEL_OFFSET[int(np.searchsorted(FOLD_X, x)) + 6 * int(np.searchsorted(FOLD_Y, y))]
+    dx, dy = x - o[0] - g['apex_x'], y - o[1] - g['apex_y']
+    return (np.degrees(np.arctan2(dx, dy)) - g['T0']) / g['TA'], (np.hypot(dx, dy) - g['R0']) / g['RS']
+
+# Towns: scan px (centre of the town symbol), true lon/lat (as in the atlas's
+# other scripts), and the name as printed.
+TOWNS = {
+    'Peking': ((23737, 12877), (116.40, 39.90), 'ПЕКИНЪ'), 'Tianjin': ((24311, 13280), (117.20, 39.13), 'Тянь-цзинь-фу'),
+    'Kalgan': ((22586, 12481), (114.88, 40.82), 'Калганъ'), 'Xuanhua': ((22777, 12599), (115.05, 40.61), 'Сюань-хуа-фу'),
+    'Dolonnor': ((22903, 11076), (116.48, 42.21), 'Долонъ-норъ'), 'Kweihua': ((20701, 13087), (111.66, 40.81), 'Куку-хото'),
+    'Paotow': ((19746, 13540), (110.05, 40.58), 'Баоту'), 'Ningxia': ((17886, 15700), (106.27, 38.47), 'Нин-ся-фу (Иргай)'),
+    'Dingyuanying': ((17233, 15578), (105.67, 38.84), 'Дын-юань-инъ'), 'Chifeng': ((24387, 10357), (118.96, 42.27), 'Чи-фынъ'),
+    'Chaoyang': ((25485, 10572), (120.45, 41.57), 'Чао-янъ'), 'Chengde': ((24249, 11656), (117.93, 40.97), 'Жэ-хэ (Чен-дэ)'),
+    'Qiqihar': ((25340, 5758), (123.92, 47.35), 'Цицикаръ'), 'Taonan': ((25202, 7552), (122.79, 45.33), 'Тао-нань-фу'),
+    'Hailar': ((22687, 5317), (119.76, 49.21), 'Хайларъ'), 'Manzhouli': ((21529, 5493), (117.43, 49.59), 'Ст. Маньчжурія'),
+    'Urga': ((16523, 8450), (106.92, 47.92), 'Урга'), 'Kyakhta': ((15846, 6633), (106.45, 50.35), 'Кяхта'),
+    'Verkhneudinsk': ((16121, 5339), (107.60, 51.83), 'Верхнеудинскъ'), 'Petrovsky Zavod': ((16850, 5580), (108.84, 51.27), 'Петровскій зав.'),
+    'Uliastai': ((11161, 9474), (96.84, 47.73), 'Улясутай'), 'Suzhou': ((13002, 15627), (98.51, 39.74), 'Су-чжоу'),
+    'Taiyuan': ((21850, 15151), (112.55, 37.87), 'Тай-юань-фу'), 'Baode': ((20535, 14562), (111.09, 39.02), 'Бао-дэ-чжоу'),
+    'Kobdo': ((8354, 9510), (91.64, 48.01), 'Кобдо'), 'Irkutsk': ((14336, 5353), (104.28, 52.29), 'Иркутскъ'),
+    'Chita': ((18889, 4343), (113.50, 52.03), 'Чита'), 'Nerchinsk': ((20397, 3894), (116.52, 51.98), 'Нерчинскъ'),
+    'Hami': ((9641, 13536), (93.51, 42.83), 'Хами'), 'Barkol': ((9295, 12968), (93.01, 43.60), 'Баркуль'),
+    'Ulaangom': ((8452, 7968), (92.07, 49.98), 'Уланкомъ'),
+}
+NAMES = list(TOWNS)
+SRC = np.array([TOWNS[n][0] for n in NAMES], float)
+DST = np.array([P(*TOWNS[n][1]) for n in NAMES])
+S0, SC = SRC.mean(0), SRC.std()
+
+def design(s, kind='affine'):
+    s = np.atleast_2d(np.asarray(s, float)); x = (s[:, 0] - S0[0]) / SC; y = (s[:, 1] - S0[1]) / SC
+    return np.stack([np.ones_like(x), x, y] + ([x * x, x * y, y * y] if kind == 'quadratic' else []), 1)
+
+def fit(src, dst, kind='affine'): return np.linalg.lstsq(design(src, kind), dst, rcond=None)[0]
+
+def loo(kind):
+    e = []
+    for i in range(len(NAMES)):
+        m = np.ones(len(NAMES), bool); m[i] = False
+        M = fit(SRC[m], DST[m], kind); e.append(np.hypot(*(design(SRC[i], kind) @ M - DST[i])[0]) / 1000)
+    return np.array(e)
+
+M_AFF = fit(SRC, DST)
+LOO = loo('affine')
+
+def px_to_xy(x, y):
+    q = design(np.c_[np.ravel(x), np.ravel(y)]) @ M_AFF; return q[:, 0], q[:, 1]
+
+def px_to_ll(x, y): return P(*px_to_xy(x, y), inverse=True)
+
+def xy_to_px(X, Y):
+    A = M_AFF[1:].T; u = np.linalg.solve(A, np.stack([np.ravel(X) - M_AFF[0, 0], np.ravel(Y) - M_AFF[0, 1]]))
+    return u[0] * SC + S0[0], u[1] * SC + S0[1]
+
+def ll_to_px(lon, lat): return xy_to_px(*P(np.ravel(lon), np.ravel(lat)))
+
+def local_error_km(lon, lat, k=5):
+    """Inverse-distance mean of the leave-one-out errors of the k nearest towns."""
+    p = np.array(P(lon, lat)); d = np.hypot(*(DST - p).T) / 1000; i = np.argsort(d)[:k]
+    w = 1 / np.maximum(d[i], 20); return float((LOO[i] * w).sum() / w.sum())
+
+# --------------------------------------------------------------------- tracing
+K = None   # the scan, BGR, full resolution (one copy)
+
+def load(path):
+    global K
+    K = np.load(path, mmap_mode='r') if path.endswith('.npy') else cv2.imread(path)
+    if K is None: sys.exit('cannot read ' + path)
+
+THIN = 7
+def cost_window(x0, y0, x1, y1):
+    w = np.asarray(K[y0:y1, x0:x1]).astype(np.int16)
+    b, r = w[..., 0], w[..., 2]; mx = w.max(axis=2); mn = w.min(axis=2)
+    v = cv2.dilate(mx.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (THIN, THIN))).astype(np.int16)
+    sat = (mx - mn) / np.maximum(mx, 1)
+    c = 0.03 + (1 - np.clip((150 - v) / 70.0, 0, 1)) ** 2
+    c[((b - r) > 15) & (mx < 200)] += 3          # blue: rivers, lakes
+    c[(sat > 0.45) & (v > 90)] += 1              # saturated colour: bands, pencil
+    return c
+
+def resample(pts, step):
+    pts = np.asarray(pts, float); s = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]
+    t = np.linspace(0, s[-1], max(int(s[-1] / step), 1) + 1)
+    return np.c_[np.interp(t, s, pts[:, 0]), np.interp(t, s, pts[:, 1])]
+
+def build(pieces):
+    """pieces: [(points, corridor half-width px)] -> guide points and per-point widths."""
+    G, Rs = [], []
+    for pts, r in pieces:
+        p = resample(pts, 50)
+        if G: p = p[1:]
+        G.extend(p.tolist()); Rs.extend([r] * len(p))
+    return np.array(G), np.array(Rs, float)
+
+def route(G, Rs, chunk=2500, ext=700, snap=40):
+    """Least-cost path along guide G within its corridor, in overlapping chunks."""
+    out, step, e_step, a, prev = [], chunk // 50, ext // 50, 0, None
+    while True:
+        b = min(a + step + e_step, len(G) - 1); last = b == len(G) - 1
+        seg, rs = G[a:b + 1], Rs[a:b + 1]; M = int(rs.max())
+        x0, y0 = np.maximum(np.floor(seg.min(0) - M - snap).astype(int), 0)
+        x1, y1 = np.minimum(np.ceil(seg.max(0) + M + snap).astype(int), [K.shape[1], K.shape[0]])
+        c = cost_window(x0, y0, x1, y1); m = np.zeros(c.shape, np.uint8)
+        for k in range(len(seg) - 1):
+            cv2.line(m, tuple(np.int32(seg[k] - [x0, y0])), tuple(np.int32(seg[k + 1] - [x0, y0])), 1, int(2 * max(rs[k], rs[k + 1])) + 1)
+        c[m == 0] = 1e6
+        def snapp(p, sn):
+            px, py = int(p[0] - x0), int(p[1] - y0)
+            ys, xs = np.mgrid[max(py - sn, 0):min(py + sn, c.shape[0]), max(px - sn, 0):min(px + sn, c.shape[1])]
+            i = np.argmin(c[ys, xs] + 0.002 * np.hypot(xs - px, ys - py)); return (ys.ravel()[i], xs.ravel()[i])
+        s0 = (int(prev[1] - y0), int(prev[0] - x0)) if prev is not None else snapp(seg[0], snap)
+        e = snapp(seg[-1], snap if last else int(min(snap, Rs[b])))
+        mcp = MCP_Geometric(c); mcp.find_costs([s0], [e]); path = np.array(mcp.traceback(e))
+        pts = np.c_[path[:, 1] + x0, path[:, 0] + y0].astype(float)
+        if not last: pts = pts[:int(np.argmin(np.hypot(*(pts - G[a + step]).T))) + 1]
+        out.extend(pts.tolist() if not out else pts[1:].tolist()); prev = pts[-1]
+        if last: break
+        a += step
+    return cv2.approxPolyDP(np.int32(out).reshape(-1, 1, 2), 3, False)[:, 0, :].astype(float)
+
+def trace(waypoints, R=40): return route(*build([(waypoints, R)]))
+
+def sub(line, a, b, ring=False):
+    """Part of a traced line between the points nearest a and b (the shorter way round a ring)."""
+    L = np.asarray(line, float); i = int(np.argmin(np.hypot(*(L - a).T))); j = int(np.argmin(np.hypot(*(L - b).T)))
+    if not ring: return L[i:j + 1] if i <= j else L[j:i + 1][::-1]
+    f = L[i:j + 1] if i <= j else np.r_[L[i:], L[:j + 1]]
+    r = (L[j:i + 1] if j <= i else np.r_[L[j:], L[:i + 1]])[::-1]
+    return f if np.hypot(*np.diff(f, axis=0).T).sum() <= np.hypot(*np.diff(r, axis=0).T).sum() else r
+
+def to_ll(px):
+    px = np.asarray(px, float); lon, lat = px_to_ll(px[:, 0], px[:, 1])
+    return [[round(float(a), 4), round(float(b), 4)] for a, b in zip(lon, lat)]
+
+# ------------------------------------------------- outer, north and coverage
+def splice(g, wp, ring):
+    if ring:
+        far = int(np.argmax(np.hypot(*(g[:, :2] - wp[0, :2]).T))); g = np.r_[g[far:], g[:far]]
+    i = int(np.argmin(np.hypot(*(g[:, :2] - wp[0, :2]).T))); j = int(np.argmin(np.hypot(*(g[:, :2] - wp[-1, :2]).T)))
+    return np.r_[g[:i], wp, g[j + 1:]] if i <= j else np.r_[g[:j], wp[::-1], g[i + 1:]]
+
+OVERRIDES = {
+    'outer': [
+        # south edge of the «Спорная мѣстность» (the tract is not Khalkha's pink)
+        [(21240, 7215), (21280, 7250), (21380, 7275), (21480, 7285), (21610, 7235), (21750, 7205), (21850, 7170), (21900, 7130), (21930, 7090)],
+        # Russia / Khalkha / Barga corner, Tarbagan-dagu
+        [(20450, 5455), (20600, 5445), (20800, 5435), (20950, 5430), (21040, 5445), (21060, 5550), (21080, 5700), (21100, 5850)],
+    ],
+    'north': [
+        # Khövsgöl: the border runs along the top of the lake basin, not its shore
+        [(12100, 6230), (12280, 6225), (12450, 6220), (12600, 6212), (12700, 6200), (12780, 6195), (12880, 6230), (13000, 6280)],
+    ],
+}
+
+def guided(key, fname, ring):
+    r = np.array(json.load(open(os.path.join(HERE, fname)))[key]); x, y = ll_to_px(r[:, 0], r[:, 1]); g = np.c_[x, y]
+    if not ring:   # keep the longest run inside the printed map
+        keep = (x > 5600) & (x < 26300) & (y > 1500) & (y < 15800); runs, cur = [], []
+        for i, k in enumerate(keep):
+            if k: cur.append(i)
+            elif cur: runs.append(cur); cur = []
+        if cur: runs.append(cur)
+        g = g[max(runs, key=len)]
+    g = np.c_[resample(g, 60), np.zeros(len(resample(g, 60)))]
+    for wp in OVERRIDES[key]: g = splice(g, np.c_[np.array(wp, float), np.ones(len(wp))], ring)
+    if ring: g = np.r_[g, g[:1]]
+    pieces, start = [], 0
+    for i in range(1, len(g) + 1):
+        if i == len(g) or g[i, 2] != g[start, 2]:
+            pieces.append((g[max(start - 1, 0):i, :2], 30 if g[start, 2] else 180)); start = i
+    return route(*build(pieces))
+
+# Inner edge of the inner neatline, read along each side (it is not straight:
+# the panels have shifted).
+NEATLINE = [(5352, 1095), (6000, 1100), (10000, 1141), (14000, 1153), (18000, 1187), (22000, 1211), (26000, 1240), (26270, 1242),
+            (26268, 2000), (26238, 5000), (26205, 9000), (26178, 11000), (26185, 12000), (26175, 14000), (26169, 15000), (26163, 16197),
+            (25500, 16198), (24000, 16195), (22000, 16171), (20000, 16150), (18000, 16098), (14000, 16074), (10000, 16037), (6000, 15986), (5205, 15980),
+            (5208, 15500), (5230, 13000), (5279, 9000), (5322, 5000), (5345, 2000), (5352, 1095)]
+
+# ----------------------------------------------------------- banner layers
+# Each: name -> dict(label printed (pre-reform), kind, note, waypoints or derived)
+TRACT_N = [(21240, 7210), (21310, 7110), (21380, 7015), (21500, 6990), (21670, 6978), (21770, 7030), (21840, 7070), (21930, 7085)]
+TRACT_S = [(21930, 7090), (21900, 7130), (21850, 7170), (21750, 7205), (21610, 7235), (21480, 7285), (21380, 7275), (21280, 7250), (21240, 7215)]
+BARGA_EAST = [(23384, 7176), (23372, 6960), (23444, 6720), (23516, 6480), (23540, 6240), (23516, 6000), (23540, 5640), (23660, 5400), (23800, 5180),
+              (23900, 5040), (23900, 4970), (23820, 4920), (23700, 4830), (23444, 4800), (23248, 4760), (23032, 4592), (23008, 4280), (23056, 4040),
+              (23104, 3776), (23056, 3632), (22888, 3488), (22792, 3200), (22600, 3104), (22444, 2984), (22456, 2744), (22504, 2552), (22372, 2456),
+              (22384, 2360), (22504, 2120), (22516, 1976), (22720, 1700)]
+KC_CORNER = (21060, 5450)   # Russia / Khalkha / Barga
+
+# Fold strips (linen showing between panels), measured on the scan: vertical
+# strips as x-ranges for each panel row, horizontal strips as y-ranges for each
+# panel column. They are not map content; lines are cut where they cross one.
+FOLDS_V = {0: [(8312, 8376), (12030, 12090), (15748, 15824), (19484, 19552), (23232, 23288)],
+           1: [(8248, 8312), (11972, 12036), (15708, 15772), (19424, 19500), (23176, 23244)],
+           2: [(8172, 8244), (11880, 11992), (15648, 15720), (19372, 19464), (23080, 23184)]}
+FOLDS_H = {0: [(5916, 5972), (11548, 11616)], 1: [(5988, 6024), (11612, 11688)], 2: [(6012, 6060), (11660, 11732)],
+           3: [(6056, 6108), (11720, 11784)], 4: [(6092, 6168), (11784, 11868)], 5: [(6128, 6204), (11836, 11920)]}
+
+def in_fold(x, y, pad=12):
+    col = int(np.searchsorted(FOLD_X, x)); row = int(np.searchsorted(FOLD_Y, y))
+    return any(a - pad <= x <= b + pad for a, b in FOLDS_V[row]) or any(a - pad <= y <= b + pad for a, b in FOLDS_H[col])
+
+def cut_folds(line):
+    """Split a traced line into runs, dropping the parts that lie on a fold strip."""
+    L = resample(line, 8); runs, cur = [], []
+    for p in L:
+        if in_fold(*p):
+            if len(cur) > 2: runs.append(np.array(cur))
+            cur = []
+        else: cur.append(p)
+    if len(cur) > 2: runs.append(np.array(cur))
+    return [cv2.approxPolyDP(np.int32(r).reshape(-1, 1, 2), 3, False)[:, 0, :].astype(float) for r in runs]
+
+def lines(waypoints, R=35):
+    return ('multiline', cut_folds(trace(waypoints, R)))
+
+def feature(label, kind, note, geom, romanized=''):
+    return dict(label=label, romanized=romanized, kind=kind, note=note, geometry=geom)
+
+def barga(H):
+    out = {}
+    east = trace(BARGA_EAST, 60); tn = trace(TRACT_N, 25); ts = trace(TRACT_S, 25)
+    T1, T2 = east[-1], east[0]
+    ring = np.r_[sub(H['north'], T1, KC_CORNER), sub(H['outer'], KC_CORNER, tn[0], True), tn, sub(H['outer'], tn[-1], T2, True), east]
+    out['barga'] = feature('Б А Р Г А', 'region', 'Barga, outer boundary: the Argun (Russian border) on the north-west, '
+                           'Khalkha on the south-west and south, the north edge of the disputed tract, and on the east the grey-banded '
+                           'dash-dot line against Heilongjiang (and, at its southern tip, the Jirim banners).', ('polygon', ring))
+    out['spornaya'] = feature('Спорная мѣстность между Баргой и Халхой', 'disputed', 'Disputed tract between Barga and Khalkha, '
+                              'Kerulen-Buir Nur. North edge: Barga\'s boundary; south edge: Khalkha\'s pink. Ур. Эрдени-тологой is '
+                              'printed just south of its south edge, on the Khalkha side.', ('polygon', np.r_[tn, ts]))
+    # Banner lines inside Barga (dash-dot), as open runs; labels are the banner
+    # names printed on either side.
+    B = [
+        ('barga-orocheny-kuvot-tsagan', 'Орочены | Кувотъ-Цаганъ',
+         [(22166, 3334), (22376, 3496), (22496, 3532), (22640, 3610), (22724, 3682), (22784, 3802), (22832, 3898), (22856, 3970),
+          (22880, 4066), (22900, 4300), (22935, 4480), (22955, 4590), (22965, 4700), (22970, 4810), (23010, 4900), (23080, 4965),
+          (23130, 4990), (23180, 4995), (23340, 5020), (23500, 5040), (23600, 5050), (23700, 5070), (23730, 5110)],
+         'From the Argun to the Heilongjiang line near Ст. Мянь-духэ; Орочены to the north-east.'),
+        ('barga-orocheny-west', 'Ольтъ-хошунъ, Гуль-цаганъ | Орочены',
+         [(23730, 5130), (23700, 5200), (23660, 5230), (23575, 5250), (23487, 5312), (23400, 5412), (23362, 5550), (23325, 5675),
+          (23300, 5800), (23287, 5950), (23275, 6050)], 'West edge of the Орочены strip, north of the fold at about 6,100 px.'),
+        ('barga-kuvot-hukhu-orocheny', 'Кувотъ-Хуху | Орочены',
+         [(23175, 6400), (23100, 6575), (23000, 6687), (22925, 6775)],
+         'South of the fold; probably the continuation of the line above, but the two are not joined here.'),
+        ('barga-gul-shara-olt', 'Гуль-шара | Ольтъ-хошунъ',
+         [(22781, 5575), (22825, 5700), (22825, 5800), (22812, 5900), (22800, 6000), (22787, 6075)], 'North of the fold.'),
+        ('barga-gul-ulan-kuvot-hukhu', 'Гуль-Уланъ | Кувотъ-Хуху',
+         [(22787, 6260), (22787, 6325), (22737, 6575), (22675, 6775)], 'South of the fold, to Khalkha\'s edge.'),
+        ('barga-gul-tsagan-gul-ulan', 'Гуль-цаганъ | Гуль-Уланъ',
+         [(22469, 6225), (22475, 6425), (22462, 6600), (22412, 6687)], 'South of the fold, to Khalkha\'s edge.', 18),
+        ('barga-kuvot-ulan-north', 'Кувотъ-Уланъ | Кувотъ-шара, Гуль-цаганъ',
+         [(21112, 6494), (21300, 6525), (21525, 6506), (21700, 6481), (21937, 6450)],
+         'Past Оз. Туръ, from Khalkha\'s edge to the Орчунь (Orshuun) river; no line is printed between Кувотъ-Уланъ and Кувотъ-Хуху.'),
+        ('barga-lubin-fu', 'Лу-бинь-фу | Кувотъ-Цаганъ',
+         [(21075, 5500), (21375, 5612), (21587, 5756)], 'From the Russia/Khalkha corner to Оз. Хулунъ (Далай-норъ); Лу-бинь-фу is the Chinese district at Manzhouli.'),
+        ('barga-hulun-tanjur', 'Кувотъ-Цаганъ | Гуль-шара (?)',
+         [(21812, 5850), (22000, 5887), (22225, 5912)], 'East of Оз. Хулунъ towards Танджуръ; which banners it divides is not clear from the labels.'),
+    ]
+    for key, label, wp, note, *r in B:
+        out[key] = feature(label, 'banner-line', note, lines(wp, *r))
+    return out
+
+STEPS = {'barga': barga}
+
+def main():
+    load(sys.argv[1])
+    print('affine LOO median %.1f km, worst %.1f km (%s)' % (np.median(LOO), LOO.max(), NAMES[int(LOO.argmax())]))
+    q = loo('quadratic'); print('quadratic LOO median %.1f km, worst %.1f km' % (np.median(q), q.max()))
+    H = {'outer': guided('outer', 'korostovets-1914-outer.json', True),
+         'north': guided('north', 'korostovets-1914-north.json', False)}
+    json.dump({'outer': to_ll(H['outer']), 'north': to_ll(H['north']), 'coverage': to_ll(resample(NEATLINE, 200))},
+              open(os.path.join(HERE, 'korostovets-1914-hires.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    feats = {}
+    for name, f in STEPS.items(): feats.update(f(H))
+    out = {}
+    for k, v in feats.items():
+        typ, g = v['geometry']
+        if typ == 'multiline': coords = [to_ll(x) for x in g]
+        else: coords = to_ll(g)
+        out[k] = dict(v, geometry={'type': typ, 'coordinates': coords})
+    json.dump(out, open(os.path.join(HERE, 'korostovets-1914-banners.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    print(len(out), 'features')
+
+if __name__ == '__main__':
+    main()
