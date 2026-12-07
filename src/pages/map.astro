@@ -16,6 +16,9 @@ const entries = await getPublicEntries();
 const titleOf = new Map(entries.map((e) => [e.id, e.data.title]));
 // Territories and routes stay drawn whatever their entry's status; only public entries are linked.
 const linkable = (id?: string) => (id && titleOf.has(id) ? id : undefined);
+// An outline whose entry exists but is not yet public: its name is shown as plain text with a note.
+const IN_PREPARATION = 'Entry in preparation.';
+const inPreparation = (id?: string) => !!id && !titleOf.has(id);
 
 // Earliest and latest year an entry could be in force. For contested dates the
 // alternate value widens the span, so the map never hides an entry that one of
@@ -318,7 +321,7 @@ const PRECISION_LABEL = { approximate: 'Approximate', uncertain: 'Uncertain', di
 							<details class="fold fold-item">
 								<summary>
 									<span>
-										<strong>{linkable(a.entry) ? <a href={`/entry/${a.entry}`}>{a.name}</a> : a.name}</strong>
+										<strong>{linkable(a.entry) ? <a href={`/entry/${a.entry}`}>{a.name}</a> : inPreparation(a.entry) ? <span class="in-preparation" title={IN_PREPARATION}>{a.name}</span> : a.name}</strong>
 										<span class="kind-tag">{AREA_KIND_LABEL[a.kind]}</span>
 									</span>
 								</summary>
@@ -358,7 +361,7 @@ const PRECISION_LABEL = { approximate: 'Approximate', uncertain: 'Uncertain', di
 					<details class="card-fold">
 				<summary><h2 class="overline">Campaigns on the map</h2></summary>
 					<details class="fold">
-					<summary class="border-name">{linkable(c.entry) ? <a href={`/entry/${c.entry}`}>{c.name}</a> : c.name}</summary>
+					<summary class="border-name">{linkable(c.entry) ? <a href={`/entry/${c.entry}`}>{c.name}</a> : inPreparation(c.entry) ? <span class="in-preparation" title={IN_PREPARATION}>{c.name}</span> : c.name}</summary>
 					<p class="note">Arrows show directions of advance as the sources give them, not front lines or territory held.</p>
 					<ul class="sector-list">
 						{c.routes.map((r) => (
@@ -463,7 +466,8 @@ const PRECISION_LABEL = { approximate: 'Approximate', uncertain: 'Uncertain', di
 
 				{stateLabels.map((a) => (
 					<span
-						class={`area-label state-label state-${a.kind}`}
+						class:list={['area-label', 'state-label', `state-${a.kind}`, { 'in-preparation': inPreparation(a.entry) }]}
+						title={inPreparation(a.entry) ? IN_PREPARATION : undefined}
 						data-for={a.coordinates.length ? a.id : undefined}
 						data-start={a.start}
 						data-end={a.end}
@@ -1108,6 +1112,15 @@ const PRECISION_LABEL = { approximate: 'Approximate', uncertain: 'Uncertain', di
 	/* Must beat .area-label's nowrap, which comes later in this sheet. */
 	.area-label.state-label {
 		white-space: pre-line;
+	}
+
+	/* Names of outlines whose entry is not yet public carry a hover note. */
+	.in-preparation {
+		cursor: help;
+	}
+
+	.area-label.state-label.in-preparation {
+		pointer-events: auto;
 	}
 
 	.swatch-area,
