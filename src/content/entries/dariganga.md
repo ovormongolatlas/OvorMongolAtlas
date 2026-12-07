@@ -1,5 +1,4 @@
 ---
-draft: true
 title: "Dariganga"
 type: place
 summary: "The Qing emperor’s herding district on the frontier between Khalkha and Inner Mongolia, run from Kalgan with the Chahar banners; it joined independent Mongolia in 1912, China went on claiming it for Chahar, and it is now part of Sükhbaatar province in Mongolia."

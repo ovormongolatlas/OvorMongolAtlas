@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Land reclamation (放垦 / 開墾)"
 type: theme
 summary: "Chinese agricultural reclamation of Mongol banner pasture recurs as a grievance under different names across nearly a century of this atlas's material, from the 1891 Jindandao massacre through the Gada Meiren uprising and the Hua Teh encroachment to the CCP's own 1947–52 reclamation drive, which an Inner Mongol Communist leader, Ulanhu, ultimately moved to halt."
