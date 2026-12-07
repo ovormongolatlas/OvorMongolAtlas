@@ -13,7 +13,7 @@ location:
   source: "Centre of present-day Dariganga sum, Sükhbaatar province, as Wikipedia gives it (read October 2026), standing in for the district as a whole. The Qing district covered about 23,000 km² (Chinese Wikipedia); its outline is drawn as an area on the Timeline Map."
 ---
 
-Dariganga was a district of imperial herds on the southern edge of Khalkha, set apart under the Qing to raise horses, camels and sheep for the court in Beijing. Although Khalkha princes held the land all round it, it answered to the Chahar administration at Kalgan, and it had no hereditary nobility of its own. That position, inside Khalkha on the ground but tied to Inner Mongolia on paper, is why its status was disputed for half a century after the Qing fell. Today the district lies in Mongolia’s Sükhbaatar province, and the Dariganga Mongols are counted as their own subethnic group (Atwood, *Encyclopedia*, “Dariganga,” p. 132).
+Dariganga was a district of imperial herds on the southern edge of Khalkha, set apart under the Qing to raise horses, camels and sheep for the court in Beijing. Although Khalkha princes held the land all round it, it answered to the Chahar administration at Kalgan, and it had no hereditary nobility of its own. That position, inside Khalkha on the ground but tied to Inner Mongolia on paper, is why its status was disputed for half a century after the Qing fell. Today the district lies in Mongolia’s Sükhbaatar province (International Boundary Study No. 173, p. 11, and Boundary Atlas sheets 72–78), and the Dariganga Mongols are counted as their own subethnic group (Atwood, *Encyclopedia*, “Dariganga,” p. 132).
 
 The atlas has found no mention of Dariganga in [Sechin Jagchid](/entry/sechin-jagchid)’s *The Last Mongol Prince*: the name does not appear in the text or the index.
 
@@ -66,7 +66,7 @@ In the 1930s it lay on the MPR’s guarded frontier. In late 1928 the border sta
 
 ## Claimed by Mengjiang, 1936–1945
 
-Japanese maps of the Mengjiang period drew Dariganga inside Prince De’s territory. The Nakamura map of 1941 loops the Mengjiang border round it, inside the Outer Mongolian line, and a modern map of the border’s history draws the Mongolian Military Government’s claim of May 1936 the same way (see the Timeline Map’s notes). The MPR held it throughout, and the map draws it as disputed for 1936–1945.
+Japanese maps of the Mengjiang period drew Dariganga inside Prince De’s territory. The Nakamura map of 1941 loops the Mengjiang border round it, inside the Outer Mongolian line, and a modern map of the border’s history draws the Mongolian Military Government’s claim of May 1936 the same way (see the Timeline Map’s notes). Between 1921 and 1962 no boundary was delimited along this frontier except near Buir Nuur (International Boundary Study No. 173, p. 4). The map draws Dariganga as disputed for 1936–1945.
 
 ## Settled
 
@@ -80,4 +80,4 @@ Chinese Wikipedia records that Dariganga took part in the 1945 referendum on Out
 - Isabelle Charleux, “Ovoos on late Qing dynasty Mongol banner maps (late 19th–early 20th centuries),” *Études mongoles et sibériennes, centrasiatiques et tibétaines* 52 (2021), cited above as “Charleux.” Her Dariganga material comes from B. Tamirjav, “Some remarks on ovoo worship among the Dariganga Mongols” (conference paper, Budapest, 2017), which the atlas has not seen.
 - “達里岡厓牧場,” Chinese Wikipedia (read October 2026), cited above as “Chinese Wikipedia.” It cites Li Yushu, *Wai Menggu chezhi wenti* (Taipei, 1976); Tan Qixiang et al., *Zhongguo lishi dituji* (1974); and Zhou Xuejun, “达里冈爱牧场被外蒙古占领时间考辨,” *Zhongguo bianjiang shidi yanjiu* 2000, no. 4. The atlas has not seen these, and Zhou’s article on when Outer Mongolia took the pasture is the obvious next source for the 1911–1912 question.
 - “Дарьганга уулын хошуу,” Mongoltoli (mongoltoli.mn), cited above as “Mongoltoli.”
-- US Department of State, *International Boundary Study* No. 173, “China – Mongolia Boundary.”
+- U.S. Department of State, Bureau of Intelligence and Research, Office of the Geographer, *International Boundary Study* No. 173, *China–Mongolia Boundary* (14 August 1984), cited above as “International Boundary Study No. 173,” with printed page numbers.
