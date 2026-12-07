@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublicEntries } from '../../lib/entries';
 import Layout from '../../layouts/Layout.astro';
 import { formatYearRange } from '../../lib/dates';
 
-const allEntries = await getCollection('entries');
+const allEntries = await getPublicEntries();
 
 const typeOrder = ['person', 'place', 'group', 'battle', 'state', 'theme'] as const;
 const typeLabels: Record<(typeof typeOrder)[number], string> = {
@@ -31,9 +31,14 @@ const groups = typeOrder
 	.map((type) => ({
 		type,
 		label: typeLabels[type],
-		// Entries that are a partOf another entry (e.g. Mengjiang's successive
-		// governments) are nested under their parent below, not listed as flat peers.
-		items: allEntries.filter((entry) => entry.data.type === type && !entry.data.partOf).sort(byStartYear),
+		// Entries that are a partOf another entry of the same type (e.g. Mengjiang's
+		// successive governments) are nested under their parent below, not listed as
+		// flat peers. One of another type (e.g. a league under Mengjiang) is nested
+		// there and also listed in its own group, so every type counted on the
+		// homepage has its section here.
+		items: allEntries
+			.filter((entry) => entry.data.type === type && (!entry.data.partOf || allEntries.find((e) => e.id === entry.data.partOf)?.data.type !== type))
+			.sort(byStartYear),
 	}))
 	.filter((group) => group.items.length > 0);
 ---
