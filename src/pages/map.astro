@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublicEntries } from '../lib/entries';
 import Layout from '../layouts/Layout.astro';
 import { formatYearRange } from '../lib/dates';
 import { BASE_MAP_HEIGHT, BASE_MAP_WIDTH, isOnMap, mapPosition } from '../lib/projection';
@@ -12,8 +12,10 @@ const YEAR_MIN = 1890;
 const YEAR_MAX = 1950;
 const START_YEAR = 1938;
 
-const entries = await getCollection('entries');
+const entries = await getPublicEntries();
 const titleOf = new Map(entries.map((e) => [e.id, e.data.title]));
+// Territories and routes stay drawn whatever their entry's status; only public entries are linked.
+const linkable = (id?: string) => (id && titleOf.has(id) ? id : undefined);
 
 // Earliest and latest year an entry could be in force. For contested dates the
 // alternate value widens the span, so the map never hides an entry that one of
@@ -95,7 +97,7 @@ const toPath = (coords: [number, number][]) =>
 		})
 		.join('');
 const areaPath = (coords: [number, number][]) => `${toPath(coords)}Z`;
-const mappedEntries = new Set(areas.filter((a) => a.entry).map((a) => a.entry));
+const mappedEntries = new Set(areas.filter((a) => linkable(a.entry)).map((a) => a.entry));
 // State names drawn on the map, one per area that has a label position.
 const stateLabels = areas
 	.filter((a) => a.label)
@@ -316,7 +318,7 @@ const PRECISION_LABEL = { approximate: 'Approximate', uncertain: 'Uncertain', di
 							<details class="fold fold-item">
 								<summary>
 									<span>
-										<strong>{a.entry ? <a href={`/entry/${a.entry}`}>{a.name}</a> : a.name}</strong>
+										<strong>{linkable(a.entry) ? <a href={`/entry/${a.entry}`}>{a.name}</a> : a.name}</strong>
 										<span class="kind-tag">{AREA_KIND_LABEL[a.kind]}</span>
 									</span>
 								</summary>
@@ -356,7 +358,7 @@ const PRECISION_LABEL = { approximate: 'Approximate', uncertain: 'Uncertain', di
 					<details class="card-fold">
 				<summary><h2 class="overline">Campaigns on the map</h2></summary>
 					<details class="fold">
-					<summary class="border-name">{c.entry ? <a href={`/entry/${c.entry}`}>{c.name}</a> : c.name}</summary>
+					<summary class="border-name">{linkable(c.entry) ? <a href={`/entry/${c.entry}`}>{c.name}</a> : c.name}</summary>
 					<p class="note">Arrows show directions of advance as the sources give them, not front lines or territory held.</p>
 					<ul class="sector-list">
 						{c.routes.map((r) => (

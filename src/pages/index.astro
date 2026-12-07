@@ -1,10 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPublicEntries } from '../lib/entries';
 import Layout from '../layouts/Layout.astro';
 import MiniMap from '../components/MiniMap.astro';
 import { buildMiniMap } from '../lib/minimap';
 
-const entries = await getCollection('entries');
+const entries = await getPublicEntries();
 const TYPES = [
 	{ type: 'person', label: 'People' },
 	{ type: 'place', label: 'Places' },

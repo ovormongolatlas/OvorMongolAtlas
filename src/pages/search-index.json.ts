@@ -1,7 +1,7 @@
-import { getCollection } from 'astro:content';
+import { getPublicEntries } from '../lib/entries';
 
 export async function GET() {
-	const entries = await getCollection('entries');
+	const entries = await getPublicEntries();
 	const index = entries.map((entry) => ({
 		id: entry.id,
 		title: entry.data.title,

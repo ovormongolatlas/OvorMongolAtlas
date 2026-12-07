@@ -1,12 +1,12 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getPublicEntries, unlinkHidden } from '../../lib/entries';
 import Layout from '../../layouts/Layout.astro';
 import MiniMap from '../../components/MiniMap.astro';
 import { formatYearRange } from '../../lib/dates';
 import { AREA_KIND_LABEL, buildMiniMap, darker, ownAreas, ownCampaigns, type MiniPoint } from '../../lib/minimap';
 
 export async function getStaticPaths() {
-	const entries = await getCollection('entries');
+	const entries = await getPublicEntries();
 	return entries.map((entry) => ({
 		params: { id: entry.id },
 		props: { entry },
@@ -19,9 +19,10 @@ const DATE_LABEL: Record<string, string> = { life: 'Lived', existed: 'Existed', 
 
 const { entry } = Astro.props;
 const d = entry.data;
-const { Content } = await render(entry);
-const all = await getCollection('entries');
+const all = await getPublicEntries();
 const byId = new Map(all.map((e) => [e.id, e]));
+// The entry's text, with links to entries that are not public shown as plain text.
+const html = unlinkHidden(entry.rendered?.html ?? '', new Set(byId.keys()));
 
 const years = formatYearRange(d.startYear, d.endYear, d.yearType, d.altStartYear, d.altEndYear);
 const rawYears = d.yearType === 'documented' ? formatYearRange(d.startYear, d.endYear, 'existed') : years;
@@ -141,7 +142,7 @@ const coord = (v: number, pos: string, neg: string) => `${Math.abs(v).toFixed(4)
 					</div>
 				)}
 				<div class="prose">
-					<Content />
+					<Fragment set:html={html} />
 				</div>
 			</article>
 

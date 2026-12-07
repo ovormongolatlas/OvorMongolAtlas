@@ -1,6 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { areaSources, areas, borders, campaigns } from '../../data/map-boundaries';
+import { getPublicEntries } from '../../lib/entries';
+
+const publicIds = new Set((await getPublicEntries()).map((e) => e.id));
 
 const usedKeys = [...new Set(areas.map((a) => a.source))];
 const usedBy = (key: string) => [...new Set(areas.filter((a) => a.source === key).map((a) => a.name))];
@@ -40,7 +43,7 @@ const usedBy = (key: string) => [...new Set(areas.filter((a) => a.source === key
 			<h2>Campaign routes</h2>
 			{campaigns.map((c) => (
 				<section id={`campaign-${c.id}`} class="source">
-					<h3>{c.entry ? <a href={`/entry/${c.entry}`}>{c.name}</a> : c.name}</h3>
+					<h3>{c.entry && publicIds.has(c.entry) ? <a href={`/entry/${c.entry}`}>{c.name}</a> : c.name}</h3>
 					<p>{c.source}</p>
 				</section>
 			))}
