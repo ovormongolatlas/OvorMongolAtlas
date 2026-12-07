@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Ulanhu"
 type: person
 summary: "Tümed Mongol Communist (1906–1988; Chinese name Yun Ze, also Ulanfu, Wulanfu) who in 1945–47 absorbed the Inner Mongolian autonomy movements into a Chinese Communist–led government and ran the Inner Mongolian Autonomous Region until 1966; Demchugdongrub's sources treat him as the man who took over the movement Demchugdongrub had led."

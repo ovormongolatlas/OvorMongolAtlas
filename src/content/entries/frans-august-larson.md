@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Frans August Larson"
 type: person
 summary: "Swedish missionary-turned-businessman styled the \"Duke of Mongolia\" (Chinese title Lan xiansheng, Mr. Lan), a duke/gung title reportedly conferred by the Bogd Khan during Outer Mongolia's early independence period; later a Sünid-circle intimate, present at the October 1933 Bat-khaalag autonomy conference, and a liaison between Demchugdongrub and Westerners."

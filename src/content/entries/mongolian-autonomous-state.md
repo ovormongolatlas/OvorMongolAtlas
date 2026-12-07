@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Mongolian Autonomous State"
 type: state
 summary: "The last form of Mengjiang, inaugurated at Kalgan on 4 August 1941 after Demchugdongrub pressed Tokyo for a Mongol state; under it the Mongols took back much of the administration of their own leagues and banners, and it ended with Japan's defeat in August 1945."

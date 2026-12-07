@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Mongolian Autonomous Government (Alashan)"
 type: state
 summary: "Short-lived Mongol autonomous government proclaimed at Dingyuanying in Alashan in August 1949, Demchugdongrub's final government, dissolved within two months as Communist forces advanced."

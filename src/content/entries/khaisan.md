@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Khaisan"
 type: person
 summary: "Kharchin Mongol official (active 1907–1915; Bayantömöriin Khaisan) from Gungsangnorbu’s banner who helped found the Bogd Khanate, was made a hereditary duke and deputy official of its Interior Ministry, and was assigned to the Dariganga route of the 1913 Five Roads campaign."

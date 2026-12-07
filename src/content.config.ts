@@ -5,6 +5,11 @@ const entries = defineCollection({
 	loader: glob({ pattern: '**/*.md', base: './src/content/entries' }),
 	schema: z.object({
 		title: z.string(),
+		// Draft entries stay in the repository but are left out of every public page:
+		// their own routes, the entries list and search index, the homepage counts,
+		// the Timeline Map and the related-entry lists. Links to them from public
+		// entries are shown as plain text. Use getPublicEntries() in src/lib/entries.ts.
+		draft: z.boolean().default(false),
 		// 'theme' covers cross-cutting thematic entries (e.g. a symbol or practice
 		// traced across multiple actors and periods) that don't have a single
 		// person/place/group/battle/state's natural start-end span.

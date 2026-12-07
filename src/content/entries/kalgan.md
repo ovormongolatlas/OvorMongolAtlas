@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Kalgan"
 type: place
 summary: "Historic caravan and tea-trade town on the Inner Mongolia–Hebei frontier that became the administrative capital of Demchugdongrub's Mengjiang governments and a center of Mongol-language print culture from the late 1930s."

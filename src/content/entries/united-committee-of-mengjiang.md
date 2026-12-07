@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "United Committee of Mengjiang"
 type: state
 summary: "Japanese-run coordinating body established at Kalgan in November 1937 that unified Demchugdongrub's Mongol government with the Chinese South Chahar and North Shansi puppet governments, and under which the name 'Mengjiang' entered common use; likely the same body this atlas's other sources call the Joint Committee of Mongolian Territories and the Mengjiang Federation Committee."

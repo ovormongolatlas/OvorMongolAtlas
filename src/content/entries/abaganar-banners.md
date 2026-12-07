@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Abaganar banners"
 type: group
 summary: "The two Abaganar banners, Left and Right, in Shilingol League, ruled like the neighbouring Abaga by descendants of Chinggis Khan’s brother Belgütei; Abaganar Left followed the Abaga prince Yangsang in league politics, while Abaganar Right backed Demchugdongrub in 1933."

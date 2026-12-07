@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Damdinsüren"
 type: person
 summary: "Barga Mongol commander (1874–1920; Jamsrangiin Damdinsüren, the ‘Manlai Baatar’ or Forefront Hero) who joined independent Mongolia in 1912, stormed Khowd with Magsarjav, led the 1913 Five Roads campaign into Inner Mongolia as overall commander, and died in a Chinese prison."

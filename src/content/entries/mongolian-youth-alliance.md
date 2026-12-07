@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Mongolian Youth Alliance"
 type: group
 summary: "Nationalist youth political alliance (Monggol Jalagus-un Andalaga) founded in Nanjing on January 1, 1947 by Sechin Jagchid and colleagues, which courted American support against Soviet influence and confronted rival Mongol factions through the 1948 National Assembly; known to this atlas almost entirely through its co-founder's own memoir."

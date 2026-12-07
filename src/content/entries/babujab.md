@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Babujab"
 type: person
 summary: "Inner Mongolian bandit commander (1870–1916) from Monggoljin (Fuxin) who fought in turn for Japan, for independent Mongolia in the 1913 Five Roads campaign, and for the Qing restorationists, refused the Kyakhta settlement, and was killed attacking Linxi in 1916."

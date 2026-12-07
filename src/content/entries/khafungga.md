@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Khafungga"
 type: person
 summary: "Eastern Inner Mongolian nationalist (1908–1970; Chinese name Teng Xuwen), a student of Merse and a Manchukuo official who secretly worked for the Inner Mongolian People's Revolutionary Party, led the East Mongolian movement of 1945–46, then served as Ulanhu's deputy until 1954; persecuted to death in the Cultural Revolution."

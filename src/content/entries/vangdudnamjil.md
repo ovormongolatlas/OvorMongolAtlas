@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Vangdudnamjil"
 type: person
 summary: "STUB: jasag of Kharachin Right Banner, Josotu League, immediately preceding Gungsangnorbu; almost nothing else is documented in this atlas's sources."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Dilowa Khutugtu"
 type: person
 summary: "High lama from western Outer Mongolia who fled to Inner Mongolia in the 1930s, became Demchugdongrub's close friend and a figure of his Sünid court, was sent in the early 1940s on a Japanese mission to find the Ninth Jebtsundamba, and ended in China and then the United States; Jagchid and Lattimore, both friends, give accounts of his journey that differ."

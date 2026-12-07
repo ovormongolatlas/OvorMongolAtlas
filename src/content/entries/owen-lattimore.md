@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Owen Lattimore"
 type: person
 summary: "American scholar of China's Inner Asian frontiers (1900–1989) who travelled in Inner Mongolia in the 1920s and 1930s, wrote some of the earliest English-language assessments of Demchugdongrub's autonomy movement, and in a 1983 filmed interview recalled him, Ulanhu and the Dilowa Khutugtu from personal acquaintance."

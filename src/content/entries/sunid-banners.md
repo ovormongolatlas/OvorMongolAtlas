@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Sünid banners"
 type: group
 summary: "The two Sünid (Sönid, Sunit) banners, Left and Right, in the west of Shilingol League on the edge of the Gobi; famous for their horses, mocked for a 1646 flight to Khalkha as ‘Sünid traitors’, and home to Prince Demchugdongrub, whose Right Banner became the centre of the Inner Mongolian autonomy movement."

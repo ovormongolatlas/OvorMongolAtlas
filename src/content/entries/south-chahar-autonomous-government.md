@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "South Chahar Autonomous Government"
 type: state
 summary: "Japanese-sponsored Chinese puppet government established at Kalgan in September 1937, one of the two non-Mongol regimes folded together with Demchugdongrub's government under the United Committee of Mengjiang that November."

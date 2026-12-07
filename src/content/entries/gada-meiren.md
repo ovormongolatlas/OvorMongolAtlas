@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Gada Meiren"
 type: person
 summary: "Khorchin Mongol banner officer (1893–1931; personal name Nadmid) who led the 1929–31 rising against the sale of Darhan Banner land for Chinese settlement, and was killed in its suppression; the subject of a famous Mongol song."

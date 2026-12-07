@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Togtokh Taiji"
 type: person
 summary: "Gorlos Mongol rebel (1863–1922; Togtakhu Taiji) who rose in 1906 against Chinese colonization of Jirim League, fled north with his band, and joined independent Mongolia, where he became an honoured figure and the adoptive father of the poet Buyannemekhü."

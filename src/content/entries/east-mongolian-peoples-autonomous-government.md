@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "East Mongolian People’s Autonomous Government"
 type: state
 summary: "Government of the eastern Inner Mongolian leagues proclaimed at Gegeen Süme in January 1946 by the revived Inner Mongolian People’s Revolutionary Party, after Mongolia refused a union; it sought high autonomy, was turned away by the Nationalists, and was dissolved into the Communist-led autonomy movement by May 1946."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Hohhot"
 type: place
 summary: "Old Mongol trading town (Kökeqota) paired with the Qing garrison city of Suiyuan, unified administratively as Guisui in 1913, and a major caravan and camel-trade hub for expeditions into Mongolia."

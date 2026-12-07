@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Üjümüchin banners"
 type: group
 summary: "The two Üjümüchin banners (Left and Right) in the north-east of Shilingol League, the richest and best-pastured banners of the league, whose prince Sodnamrabdan headed Shilingol in the 1920s and 1930s; they stayed with China after 1915, came under Mengjiang, and in 1945 part of the Left Banner migrated to Mongolia."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Suiyuan campaign (1936)"
 type: battle
 summary: "The November to December 1936 offensive by Demchugdongrub's Inner Mongolian army and Wang Ying's irregulars against Fu Zuoyi's Suiyuan, backed by the Kwantung Army's Special Service offices; it failed at Bailingmiao and in eastern Suiyuan, and the sources disagree on dates, forces and who held Bailingmiao when."

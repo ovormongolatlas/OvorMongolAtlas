@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Mongolian Allied Autonomous Government"
 type: state
 summary: "Reorganized Japanese-sponsored Mongol government of September 1939 to August 1941, in which Demchugdongrub gained a grander title but lost real power, secretly contacted Chiang Kai-shek, and turned toward internal reform."

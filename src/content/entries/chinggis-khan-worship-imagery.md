@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Chinggis Khan worship / imagery"
 type: theme
 summary: "The modern political and cultural deployment of Chinggis Khan imagery and veneration in early-to-mid-20th-century Inner Mongolia: a symbol Japanese planners, Mongol nationalists, and Chinese Communists all raised or withdrew as politics demanded."

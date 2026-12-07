@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Li Shouxin"
 type: person
 summary: "Mongol general (1892–1970) from Josotu League who allied with Japan in 1933 and was the military backbone of Demchugdongrub's successive governments from 1936, then spent 1945–1949 trying and failing to rebuild an army in eastern Inner Mongolia before following Demchugdongrub into exile and, ultimately, imprisonment."

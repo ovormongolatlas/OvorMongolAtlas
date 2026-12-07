@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Sechin Jagchid"
 type: person
 summary: "Inner Mongolian historian (1914 or 1915–2009) and participant-witness to the events he later chronicled; grew up in Demchugdongrub's political circle, served in Mengjiang-era governments, taught in Taiwan and at Brigham Young University, and wrote the fullest biography of Demchugdongrub used in this atlas."

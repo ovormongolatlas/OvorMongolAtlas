@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Operation Chahar (1937)"
 type: battle
 summary: "The August to October 1937 Japanese offensive from Beiping and Doloonnor into Chahar, northern Shanxi and Suiyuan, with Mongol detachments attached, that took Kalgan, Datong, Bailingmiao and Baotou and opened the way for the Mongolian Allied League Autonomous Government; the sources date its last stages differently."

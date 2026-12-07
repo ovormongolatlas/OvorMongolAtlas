@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Bai Haifeng"
 type: person
 summary: "Mongol officer and politician who served in turn the Communists, the Kuomintang and Demchugdongrub’s regime, pledged in 1949 to defend the Northwest against the Communists, and in 1950 carried a Communist offer to Demchugdongrub. Known almost entirely from 1949–50 CIA field reports."

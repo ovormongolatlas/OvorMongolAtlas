@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "The ruling house of West Sünid Banner"
 type: group
 summary: "Hereditary Chinggisid princely line that governed West Sünid (Sönid/Sunit) Banner in the Qing-era Shilingol League banner system; its best-known head, Demchugdongrub, later led the Mengjiang regime."

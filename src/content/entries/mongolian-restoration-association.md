@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Mongolian Restoration Association"
 type: group
 summary: "Small émigré organization founded in Taiwan in March 1949 on Wu Heling's initiative to build a Taiwan-and-US base for a future Mongol nation should Demchugdongrub's position in the Northwest collapse; known chiefly through a CIA translation of its own founding document."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Jindandao incident"
 type: battle
 summary: "STUB: 1891 Han secret-society revolt across Josotu and Juu Uda leagues that massacred Mongols and prompted Beijing to weaken banner autonomy; the casualty figure is unsettled (roughly 150,000–500,000 across sources), and the dates and details here are reference-tier only."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Abaga banners"
 type: group
 summary: "The two Abaga banners, Left and Right, in central Shilingol League, ruled by descendants of Chinggis Khan’s brother Belgütei; their prince Yangsang headed the league from 1895 to 1924, and the Japanese ran Shilingol from the ‘Abaga Special Service Office’ at Beizimiao."

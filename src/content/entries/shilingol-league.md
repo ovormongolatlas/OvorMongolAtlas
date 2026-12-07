@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Shilingol League"
 type: place
 summary: "The Qing-era league of ten Mongol banners (two each of Üjümüchin, Khuuchid, Abaga, Abaganar and Sünid) on the steppe north of Kalgan along the Outer Mongolian border; the most nomadic and conservative of the Inner Mongolian leagues, home of Demchugdongrub, and mapped banner by banner for the Qing administration in maps now in Berlin."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Inner Mongolian Republican Provisional Government"
 type: state
 summary: "Short-lived western Inner Mongolian government proclaimed at Sünid Right Banner on 9 September 1945 by former Mengjiang officials and young nationalists after Mongolia refused a union, reorganised under Ulanhu in October and dissolved within weeks."

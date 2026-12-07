@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Jabsar"
 type: place
 summary: "Chahar town whose Chinese administrative name, Huade, was itself a political statement, and which became the seat of the Mongolian Military Government and the Chahar Provincial Mongolian Political Council after Bat-khaalag's political role collapsed in 1936."

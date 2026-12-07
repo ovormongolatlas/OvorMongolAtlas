@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Mongolian Allied League Autonomous Government"
 type: state
 summary: "Japanese-sponsored Mongol government formed in Hohhot in late 1937, during which the name 'Mengjiang' came into common use for the region."

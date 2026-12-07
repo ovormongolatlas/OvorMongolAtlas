@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Inner Mongolian People's Revolutionary Party"
 type: group
 summary: "STUB: Mongol nationalist party founded 1925 at Zhangjiakou, among whose leaders was Merse; the bridge sources connecting it forward to Merse and Khafungga have not yet been supplied, so this entry is deliberately left unbuilt."

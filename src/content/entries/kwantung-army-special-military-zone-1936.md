@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Kwantung Army special military zone near Hailar (1936)"
 type: place
 summary: "A zone along the Hulunbuir frontier of Manchukuo that the Kwantung Army closed to aircraft, and within which it forbade observation, survey and photography, announced on a printed sheet of March 1936 with a railway notice for passengers."

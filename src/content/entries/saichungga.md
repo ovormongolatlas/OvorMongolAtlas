@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Saichungga"
 type: person
 summary: "Inner Mongolian poet and essayist (1914–1973), a founder of modern Inner Mongolian literature who briefly served as a cultural official under Demchugdongrub before endorsing union with the Mongolian People's Republic and being absorbed into the Communist cultural apparatus."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "North Shansi Autonomous Government"
 type: state
 summary: "Japanese-sponsored Chinese puppet government established at Tatung (Datong) in October 1937, the second of the two non-Mongol regimes folded together with Demchugdongrub's government under the United Committee of Mengjiang that November."

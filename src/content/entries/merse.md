@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Merse"
 type: person
 summary: "Daur Mongol nationalist (1894–1934?; Chinese name Guo Daofu) from Hulunbuir: a founder of the Inner Mongolian People's Revolutionary Party, a leader of the 1928 Barga uprising, and founder in 1929 of the Northeast Mongolian Banners' Normal School at Mukden; detained by the Soviet secret police in December 1931, after which his fate is unknown."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "De Wang’s palace (Wangin Ortu)"
 type: place
 summary: "The palace of the Sünid Right Banner princes near present-day Zhurihe, where Demchugdongrub (De Wang) lived and governed his banner, the Panchen Lama stayed in 1929 and the Mongolian Army’s headquarters was inaugurated in February 1936; now a museum."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Khuuchid banners"
 type: group
 summary: "The two Khuuchid (Khauchid, Haoqi) banners, Left and Right, in Shilingol League; submitted to the Qing in 1651, the first to declare for the Bogd Khan in 1912, loyal followers of the Üjümüchin prince in the 1930s, and merged into Üjümüchin after 1945."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Kanai Shoji"
 type: person
 summary: "Japanese physician and bacteriologist (b. 1886) who became a senior Manchukuo provincial administrator and then, from the late 1930s, the Japanese Supreme Advisor to Demchugdongrub's Mengjiang government: the figure this atlas's sources most consistently identify as the real center of Japanese control behind the Mongol government's formal leadership."

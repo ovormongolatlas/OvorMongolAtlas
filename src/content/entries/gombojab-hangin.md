@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Gombojab Hangin"
 type: person
 summary: "Inner Mongolian scholar, teacher, and lexicographer (1921–1989) who taught in Mengjiang before emigrating to the United States, where he founded the Mongolia Society and became a leading figure in American Mongolian studies."

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Bailingmiao"
 type: place
 summary: "Monastery and political center in the Mongolian autonomy movement's heartland, seat of the 1934 Mongolian Political Affairs Council, and site of the November 1936 battle Chinese newspapers hailed as a great victory and Jagchid, after visiting the temple himself, called largely fabricated."
