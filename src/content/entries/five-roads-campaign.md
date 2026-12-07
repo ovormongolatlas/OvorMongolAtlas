@@ -9,7 +9,7 @@ location:
   lat: 40.84
   lon: 111.75
   precision: approximate
-  source: "Placed at Hohhot, scene of the attack of 7 July 1913 (Baabar). The campaign itself ran along five routes, drawn separately on the map as directions only. Coordinates are those of the Hohhot entry."
+  source: "Placed at Hohhot, scene of the attack of 7 July 1913 (Baabar). The campaign itself ran along five routes, drawn separately on the map as directions only. Coordinates are those of Hohhot."
 ---
 
 The Five Roads campaign (Таван замын байлдаан, “the battle of the five roads”) was the war the Bogd Khan’s government in Urga fought in 1913 to hold Inner Mongolia against the Republic of China. Mongolian historiography uses that name; Inner Mongolian historiography calls it “Үхэр жилийн үймээн” (the Ox Year Disturbance), and Chinese historiography treats it as an incursion by Outer Mongolian rebels [3]. An army of seven to ten thousand men, led mostly by Inner Mongols and Barga who had come over to Urga, advanced along five routes in the spring and summer, fought the Chinese for some months, and was withdrawn late in the year when Russia refused to back it [1, 2, 5].

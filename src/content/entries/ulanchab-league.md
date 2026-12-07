@@ -40,9 +40,9 @@ In the summer of 1941 Sharabdorji became league head and Rinchinsengge vice head
 
 By the end of the war five of the league’s seven banners, the three Urad banners, Darhan and Mööminggan, were in disorder, and the league had no head [1].
 
-## The Rinchinsengge of other entries
+## Rinchinsengge
 
-Hirokawa identifies Rinchinsengge (1898–1952) as the eldest son of Babudorji, jasag of the Urad Middle Banner from 1931, and the father of Shongnodongrub [1]. That settles an identification the atlas had left open. He is the Rinchinsengge whose unauthorised cutting of his queue in 1944 offended his father in the [Mongolian Autonomous State](/entry/mongolian-autonomous-state) entry, and the father of the “Shongno” of the [Mongolian Youth Alliance](/entry/mongolian-youth-alliance) entry.
+Hirokawa identifies Rinchinsengge (1898–1952) as the eldest son of Babudorji, jasag of the Urad Middle Banner from 1931, and the father of Shongnodongrub [1]. That settles an identification the atlas had left open. He is the Rinchinsengge whose unauthorised cutting of his queue in 1944 offended his father, and the father of the “Shongno” of the [Mongolian Youth Alliance](/entry/mongolian-youth-alliance).
 
 ## Open questions
 

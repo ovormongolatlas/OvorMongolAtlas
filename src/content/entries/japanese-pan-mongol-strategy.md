@@ -4,11 +4,11 @@ type: theme
 summary: "How Japan courted Mongol nationalism from the early 1930s: Kwantung Army policy, the Zenrin Kyōkai's schools, clinics and propaganda, schemes to install a new Jebtsundamba Khutugtu in Inner Mongolia, and the limits Tokyo set on Mongol statehood; with Mongol voices that saw through the courtship."
 ---
 
-From the early 1930s Japan courted the Mongols as a people who might be drawn away from China and, through Inner Mongolia, from the Soviet-dominated Mongolian People’s Republic. The courtship ran through army policy, a civilian society for Mongol welfare and propaganda, and religious schemes, and it always stopped short of the Mongol state the nationalists wanted. This entry gathers what the atlas’s sources say about it; the government entries, above all [Mengjiang](/entry/mengjiang) and the [Mongolian Autonomous State](/entry/mongolian-autonomous-state), follow the politics in detail.
+From the early 1930s Japan courted the Mongols as a people who might be drawn away from China and, through Inner Mongolia, from the Soviet-dominated Mongolian People’s Republic. The courtship ran through army policy, a civilian society for Mongol welfare and propaganda, and religious schemes, and it always stopped short of the Mongol state the nationalists wanted. This entry gathers what the atlas’s sources say about it; the [Mengjiang](/entry/mengjiang) entry follows the politics in detail.
 
 ## Merse’s early warning
 
-Before the Mengjiang years the Daur nationalist [Merse](/entry/merse) warned in his own writings that Japanese “pan-Asianism” hid designs on Mongolia. As evidence he pointed to the Japanese dealings of [Babujab](/entry/babujab), the Mongol commander of the 1910s, and of Grigorii Semenov, the White Russian ataman whose Japanese-backed pan-Mongol movement in Transbaikalia is treated in the [Chinggis Khan worship / imagery](/entry/chinggis-khan-worship-imagery) entry [1]. His warning came years before the Kwantung Army began to court [Demchugdongrub](/entry/demchugdongrub).
+Before the Mengjiang years the Daur nationalist [Merse](/entry/merse) warned in his own writings that Japanese “pan-Asianism” hid designs on Mongolia. As evidence he pointed to the Japanese dealings of [Babujab](/entry/babujab), the Mongol commander of the 1910s, and of Grigorii Semenov, the White Russian ataman who led a Japanese-backed pan-Mongol movement in Transbaikalia [1]. His warning came years before the Kwantung Army began to court [Demchugdongrub](/entry/demchugdongrub).
 
 ## Army policy and the Zenrin Kyōkai (1933–1934)
 
@@ -22,13 +22,13 @@ Japan also tried to use Mongol Buddhism. Paul Hyer, drawing on interviews with J
 
 - **The Xing’an plan, 1938.** Colonel Yano Mitsuji had proposed a new Jebtsundamba soon after 1931. In 1938 Goshima Tokushirō of the cultural section of the Xing’an Bureau revived the plan, with Kwantung Army intelligence as sponsor and 20,000 yen from the South Manchuria Railway. The Tibetan Ngachen Rinpoche in Beijing agreed to help, and two young Japanese trained by army intelligence went to Tibet with his party in early 1939; one, Nomoto Jinzō, stayed about a year. Lhasa gave no approval [4].
 - **The Kalgan plan, 1939.** Colonel Kanagawa Kōsaku, who later promoted the Chinggis Khan shrine at Wangyemiao, worked through a young lama from Labrang, Lang Tsang, who carried a letter from Demchugdongrub to the head of the Sakya sect asking for an oracle. He returned in the summer of 1939 with a vague oracle and a letter from the head lama of Labrang pointing to an eleven-year-old boy in Amdo. Demchugdongrub, displeased at the opportunism, ended the scheme [4]. Jagchid told Hyer that the prince thought such matters belonged to the old Manchu times, though he saw that a new Jebtsundamba could help unite the Mongols [4].
-- **The Dilowa’s journey.** The Japanese then agreed to work through the Dilowa Khutugtu, who wanted to go to Tibet and saw a chance to escape Japanese control. When he reached Hong Kong the British put him on a plane to Chongqing, where he spent the war under Chinese detention [4]. The Dilowa entry follows his story.
+- **The Dilowa’s journey.** The Japanese then agreed to work through the Dilowa Khutugtu, who wanted to go to Tibet and saw a chance to escape Japanese control. When he reached Hong Kong the British put him on a plane to Chongqing, where he spent the war under Chinese detention [4].
 
 Some Japanese intelligence men, Hyer adds, thought Demchugdongrub’s youngest son a suitable candidate; nothing came of it. Hyer concludes, with Jagchid, that Japan failed in its efforts to use Mongol religion [4].
 
 ## The limits of the courtship
 
-Tokyo was never of one mind. The Foreign Ministry’s files hold one paper supporting Inner Mongolian independence and another opposing it, and once Japan needed Wang Jingwei’s collaborationist government in Nanjing it accepted Chinese sovereignty over the Mongol government (30 November 1939). The Mongolian Autonomous State of 1941 was a renaming won by Demchugdongrub, not the state he asked for [5]. The [Mongolian Autonomous State](/entry/mongolian-autonomous-state) entry follows that story.
+Tokyo was never of one mind. The Foreign Ministry’s files hold one paper supporting Inner Mongolian independence and another opposing it, and once Japan needed Wang Jingwei’s collaborationist government in Nanjing it accepted Chinese sovereignty over the Mongol government (30 November 1939). The Mongolian Autonomous State of 1941 was a renaming won by Demchugdongrub, not the state he asked for [5].
 
 ## The 1935 Peking test
 
