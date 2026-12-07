@@ -22,7 +22,7 @@ Hirokawa 2024, citing Mori Hisao’s study of the prince, places the Mongol Army
 
 ### Sources
 
-- Sechin Jagchid, *The Last Mongol Prince: The Life and Times of Demchugdongrob, 1902–1966* (Center for East Asian Studies, Western Washington University, 1999), cited above as "Jagchid." Jagchid writes as a participant and a partisan, so his eyewitness detail is weighed highly and his judgments of people are given as his own opinion.
+- Sechin Jagchid, *The Last Mongol Prince: The Life and Times of Demchugdongrob, 1902–1966* (Center for East Asian Studies, Western Washington University, 1999), cited above as "Jagchid." Jagchid wrote as a participant and a partisan. His eyewitness detail is used with attribution, and his judgments of people are given as his own opinion.
 - D. Zorigt, "De Wang Begins Cooperating with the Japanese," *Олон улс судлал* (Journal of International Studies), 2006, no. 3, pp. 93–107, cited above as "Zorigt, 'Cooperation with the Japanese.'"
 - "Inner Mongolia Wavers," *New York Times*, May 1, 1936, p. 13, cited above as "'Inner Mongolia Wavers.'" A contemporary press report; paraphrased, not quoted, per this atlas's handling of in-copyright material.
 - Hirokawa Saho (広川佐保), 「蒙疆政権期，オラーンチャブ盟の設立とその意義」 (“The establishment of Ulanchab League under the Mengjiang regime and its significance”), 『アジア経済』 (*Ajia Keizai*) 65, no. 4 (December 2024): 34–63, doi:10.24765/ajiakeizai.65.4_34, cited above as "Hirokawa 2024." A peer-reviewed study, now read in full. The atlas’s master chronology credited it with several claims it does not contain; those are marked where they appear.

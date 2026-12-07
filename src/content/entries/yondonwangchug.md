@@ -38,7 +38,7 @@ He died on 20 March 1938 [1]. On 1 July 1938 a Third Mongolian Congress elected 
 
 Numbers in square brackets in the text refer to this list.
 
-1. Sechin Jagchid, *The Last Mongol Prince: The Life and Times of Demchugdongrob, 1902–1966* (Center for East Asian Studies, Western Washington University, 1999). Jagchid writes as a participant and a partisan, so his eyewitness detail is weighed highly and his judgments of people are given as his own opinion.
+1. Sechin Jagchid, *The Last Mongol Prince: The Life and Times of Demchugdongrob, 1902–1966* (Center for East Asian Studies, Western Washington University, 1999). Jagchid wrote as a participant and a partisan. His eyewitness detail is used with attribution, and his judgments of people are given as his own opinion.
 2. D. Zorigt, “Өвөр Монголд Дэ вангийн толгойлсон өөртөө засах хөдөлгөөн өрнөсөн нь” (“The Self-Rule Movement Led by De Wang Unfolds in Inner Mongolia”), *Олон улс судлал* (Journal of International Studies, Mongolian Academy of Sciences), 2006, no. 2, pp. 101–112.
 3. D. Zorigt, “Дэ ван япончуудтай хамтран ажиллаж эхэлсэн нь” (“De Wang Begins Cooperating with the Japanese”), *Олон улс судлал*, 2006, no. 3, pp. 93–107.
 4. Hirokawa Saho (広川佐保), 「蒙疆政権期，オラーンチャブ盟の設立とその意義」 (“The establishment of Ulanchab League under the Mengjiang regime and its significance”), 『アジア経済』 (*Ajia Keizai*) 65, no. 4 (December 2024): 34–63, doi:10.24765/ajiakeizai.65.4_34, table 1 and n. 22, drawing on the Ulanchab League historical materials (1997) and the Suiyuan gazetteer.
