@@ -60,8 +60,16 @@ on beyond the map (straight()). Banner layers, in commit order: Barga with its
 banners and the disputed tract; Dariganga and the «Пастбища»; the Shilingol
 banners; the outlines of Ulaanchab, Juu Uda, Josotu, Jirim, the Chahar and
 the Tümed; the Ordos (its lines left open where the map leaves gaps) and
-Alashan with the Ejin Torghut (no line divides them). Khalkha's aimag and
-banner lines are not traced yet.
+Alashan with the Ejin Torghut (no line divides them); and Khalkha's aimag and
+banner lines (step khalkha, waypoints in korostovets-1914-khalkha-lines.json).
+Khalkha's banner lines are dash-dot runs through dense lettering, so they are
+routed along the printed dashes themselves (dashed()): small, thin, dark
+components are cheap and everything else, lettering included, costs more.
+Khalkha's banner lines and aimag lines are kept as open lines, labelled with the
+banner names printed on either side. Where the lines close a face that holds
+exactly one printed banner name, that face is also given as a banner polygon.
+A face with more than one name, or a very large one, is left out: a line there is
+broken on the map or was not traced.
 Khalkha's outer edge and the Russian border are guided by the old tracing
 (korostovets-1914-outer.json, -north.json) in a 180 px (21 km) corridor, with
 hand-placed waypoints where the old line strays (the disputed tract, the
@@ -80,7 +88,8 @@ import json, os, sys
 import numpy as np, cv2
 from pyproj import Proj
 from skimage.graph import MCP_Geometric
-from shapely.geometry import Polygon
+from shapely.geometry import Polygon, LineString, Point
+from shapely.ops import unary_union, polygonize, nearest_points
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = Proj(proj='lcc', lat_1=37, lat_2=47, lat_0=43, lon_0=113, ellps='WGS84')
@@ -172,10 +181,34 @@ def load(path):
 
 THIN = 7
 RIVER = False   # True while tracing a boundary that is a river
+DASH = False    # True while tracing a dashed line through dense lettering
+
+def dashes(w, mx):
+    """Mask of the printed dashes (and dots) of dash-dot lines: small dark components, long and thin.
+    Letters, rivers and roads are larger connected strokes and are left out."""
+    dark = ((mx < 115) & ((w[..., 0] - w[..., 2]) < 15)).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(dark, 8)
+    keep = np.zeros(n, np.uint8)
+    for i in range(1, n):
+        x, y, ww, hh, a = st[i]
+        if a < 8 or a > 320 or max(ww, hh) > 48: continue
+        if a < 30: keep[i] = ww <= 9 and hh <= 9; continue
+        if a <= 120 and max(ww, hh) <= 14: keep[i] = 1; continue   # the short, stubby dashes of some panels
+        ys, xs = np.nonzero(lab[y:y + hh, x:x + ww] == i)
+        (_, _), (rw, rh), _ = cv2.minAreaRect(np.c_[xs, ys].astype(np.float32))
+        L, S = max(rw, rh), max(min(rw, rh), 1)
+        keep[i] = L / S >= 2.6 and S <= 9 and L >= 12
+    return keep[lab]
 def cost_window(x0, y0, x1, y1):
     w = np.asarray(K[y0:y1, x0:x1]).astype(np.int16)
     b, r = w[..., 0], w[..., 2]; mx = w.max(axis=2); mn = w.min(axis=2)
     if RIVER: return 0.03 + np.clip((mx - 70) / 80.0, 0, 1) ** 2   # rivers print dark and thick: follow the darkest core
+    if DASH:   # Khalkha's banner lines: follow the dashes themselves, not the lettering crowded round them
+        c = np.ones(mx.shape, np.float32)
+        c[mx < 115] = 0.45
+        c[cv2.dilate(dashes(w, mx), np.ones((5, 5), np.uint8)) > 0] = 0.02
+        c[((b - r) > 15) & (mx < 200)] += 3
+        return c
     v = cv2.dilate(mx.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (THIN, THIN))).astype(np.int16)
     sat = (mx - mn) / np.maximum(mx, 1)
     c = 0.03 + (1 - np.clip((150 - v) / 70.0, 0, 1)) ** 2
@@ -230,6 +263,12 @@ def river(waypoints, R=30):
     RIVER = True
     try: return trace(waypoints, R)
     finally: RIVER = False
+
+def dashed(waypoints, R=30):
+    global DASH
+    DASH = True
+    try: return trace(waypoints, R)
+    finally: DASH = False
 
 def straight(waypoints): return resample(waypoints, 10)   # the neatline: not routed
 
@@ -586,7 +625,55 @@ def ordos_alashan(H):
                            'no banner is closed.', lines(wp))
     return out
 
-STEPS = {'barga': barga, 'dariganga': dariganga, 'shilingol': shilingol, 'leagues': leagues, 'ordos_alashan': ordos_alashan}
+def khalkha(H):
+    """Khalkha: aimag lines (dash-dot-dot, pink-banded) and banner lines (dash-dot), as open lines labelled with the
+    banner names printed on either side, and the banners that the traced lines close, as polygons."""
+    D = json.load(open(os.path.join(HERE, 'korostovets-1914-khalkha-lines.json')))
+    routed = {}
+    for k, e in D['edges'].items():
+        wp, R = e['waypoints'], e['R']
+        routed[k] = river(wp, R) if e['kind'] in ('ar', 'br') else dashed(wp, R)
+    dg = np.asarray(dariganga(H)['dariganga']['geometry'][1], float)
+    L = {k: LineString(v) for k, v in routed.items() if len(v) > 1}
+    base = {'outer': LineString(np.r_[H['outer'], H['outer'][:1]]), 'north': LineString(H['north']), 'dariganga': LineString(np.r_[dg, dg[:1]])}
+    every = dict(L, **base)
+    def snapped(k, g):   # a run that stops short of the line it meets (within 45 px) is carried on to it
+        c = list(g.coords)
+        for end in (0, -1):
+            p = Point(c[end]); near = min(((g2.distance(p), g2) for k2, g2 in every.items() if k2 != k), key=lambda a: a[0])
+            if 0.5 < near[0] < 45:
+                q = nearest_points(near[1], p)[0].coords[0]
+                c = [q] + c if end == 0 else c + [q]
+        return LineString(c)
+    S = {k: snapped(k, g) for k, g in L.items()}
+    outer, dgp = Polygon(H['outer']), Polygon(dg)
+    faces = [f for f in polygonize(unary_union(list(S.values()) + list(base.values())))
+             if f.area > 2e4 and outer.buffer(5).contains(f.representative_point()) and not dgp.contains(f.representative_point())]
+    names = [(n['label'], Point(n['at']), n['uncertain']) for n in D['names']]
+    inside = [[n for n in names if f.contains(n[1])] for f in faces]
+    out = {}
+    for f, ns in zip(faces, inside):
+        if len(ns) != 1 or f.area > 3e6: continue
+        label, _, unc = ns[0]
+        out['khalkha-banner-' + str(len(out) + 1)] = feature(label, 'banner', 'Khalkha banner closed by the traced banner and aimag lines'
+            + (' (name read with some doubt).' if unc else '.'), ('polygon', np.array(f.exterior.coords)[:-1]))
+    def side(p):
+        for f, ns in zip(faces, inside):
+            if f.contains(p): return ns[0][0] if len(ns) == 1 else ('/'.join(n[0] for n in ns) if ns else '')
+        return 'beyond Khalkha' if not outer.contains(p) else ''
+    for k, g in S.items():
+        kind = D['edges'][k]['kind']
+        m = g.interpolate(0.5, normalized=True); a = g.interpolate(max(g.project(m) - 15, 0)); b = g.interpolate(min(g.project(m) + 15, g.length))
+        d = np.array([b.y - a.y, a.x - b.x]); d = d / max(np.hypot(*d), 1e-6) * 30
+        l, r = side(Point(m.x + d[0], m.y + d[1])), side(Point(m.x - d[0], m.y - d[1]))
+        label = ' | '.join(x or '?' for x in (l, r))
+        aim = kind in ('a', 'ar')
+        note = ('Aimag line, dash-dot-dot with a pink band' if aim else 'Banner line, dash-dot') + (', along a river' if kind in ('ar', 'br') else '') \
+            + '. Label: the names printed on either side (? = no single name read there).'
+        out['khalkha-' + k] = feature(label, 'aimag-line' if aim else 'banner-line', note, ('multiline', cut_folds(np.asarray(g.coords))))
+    return out
+
+STEPS = {'barga': barga, 'dariganga': dariganga, 'shilingol': shilingol, 'leagues': leagues, 'ordos_alashan': ordos_alashan, 'khalkha': khalkha}
 
 def main():
     load(sys.argv[1])
