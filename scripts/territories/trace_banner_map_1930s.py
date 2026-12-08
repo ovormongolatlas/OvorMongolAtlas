@@ -1,7 +1,9 @@
 """Trace Outer Mongolia's frontier with Inner Mongolia, and the Dariganga
 district, from the English 1930s banner map (`mapofmongols1930s.png`, a
-two-page book map of Inner and Outer Mongolia with named banners; source book
-not yet identified). Only its right-hand page is used (about 101.8–125° E).
+two-page book map of Inner and Outer Mongolia with named banners; from
+Haslund-Christensen, The Music of the Mongols, Part 1: Eastern Mongolia,
+Stockholm 1943, as identified by the maintainer, Dec 2026; page and date of the
+map not yet checked). Only its right-hand page is used (about 101.8–125° E).
 
 Georeferencing, in two steps:
   1. the page's printed graticule: the meridians 104–124° E (traced as straight
